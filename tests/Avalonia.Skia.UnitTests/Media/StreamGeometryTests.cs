@@ -48,7 +48,7 @@ public sealed class StreamGeometryTests
     }
 
     [Fact]
-    public void Open_Should_Update_ContourLength()
+    public void Open_Should_Update_Path_Measurements()
     {
         using var app = Start();
 
@@ -56,7 +56,12 @@ public sealed class StreamGeometryTests
         Assert.Equal(0, geometry.ContourLength);
 
         AddLine(geometry, new Point(0, 0), new Point(100, 0));
+
         Assert.Equal(100, geometry.ContourLength, 3);
+        Assert.True(geometry.TryGetPointAtDistance(50, out var point));
+        Assert.Equal(new Point(50, 0), point);
+        Assert.True(geometry.TryGetSegment(5, 15, true, out var segment));
+        Assert.Equal(10, segment!.ContourLength, 3);
     }
 
     [Fact]
