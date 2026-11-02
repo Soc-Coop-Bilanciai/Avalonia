@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using Avalonia.Media;
 using Avalonia.Platform;
@@ -14,9 +15,51 @@ namespace Avalonia.Skia
     {
         private readonly object _lock = new();
         private PathCache _pathCache;
+        private Dictionary<(double, PenLineCap, PenLineJoin, double), SKPath>? _strokeFills;
         private SKPathMeasure? _cachedPathMeasure;
 
+        internal static readonly bool StrokeCacheEnabled = Environment.GetEnvironmentVariable("AVALONIA_STROKE_CACHE") != "0";
+
         private SKPathMeasure CachedPathMeasure => _cachedPathMeasure ??= new SKPathMeasure(StrokePath!);
+
+        public bool TryDrawCachedStroke(SKCanvas canvas, IPen pen, SKPaint paint)
+        {
+            lock (_lock)
+            {
+                if (pen.DashStyle != null || StrokePath == null)
+                {
+                    return false;
+                }
+
+                _strokeFills ??= new();
+                var key = (pen.Thickness, pen.LineCap, pen.LineJoin, pen.MiterLimit);
+                if (!_strokeFills.TryGetValue(key, out var outline))
+                {
+                    if (_strokeFills.Count >= 4)
+                    {
+                        foreach (var path in _strokeFills.Values)
+                        {
+                            path.Dispose();
+                        }
+
+                        _strokeFills.Clear();
+                    }
+
+                    outline = SKPathHelper.CreateStrokedPath(StrokePath, pen);
+                    if (outline == null)
+                    {
+                        return false;
+                    }
+
+                    _strokeFills[key] = outline;
+                }
+
+                // Keep the native path alive until Skia has consumed or recorded it.
+                paint.IsStroke = false;
+                canvas.DrawPath(outline, paint);
+                return true;
+            }
+        }
 
         /// <inheritdoc />
         public abstract Rect Bounds { get; }
