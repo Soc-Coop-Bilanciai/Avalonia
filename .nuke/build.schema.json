@@ -44,6 +44,7 @@
         "RunRenderTests",
         "RunTests",
         "RunToolsTests",
+        "RunWin32IntegrationTests",
         "ValidateApiDiff",
         "VerifyXamlCompilation"
       ]
@@ -119,6 +120,12 @@
   "allOf": [
     {
       "properties": {
+        "bilanciai-bun-executable": {
+          "type": "string"
+        },
+        "bilanciai-desktop": {
+          "type": "boolean"
+        },
         "configuration": {
           "type": "string"
         },
