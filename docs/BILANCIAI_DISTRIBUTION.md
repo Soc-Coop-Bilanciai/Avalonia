@@ -1,6 +1,8 @@
 # Bilanciai desktop distribution for Avalonia 12.2.0
 
-The local package version for `bilanciai/12.2.0` is **12.2.0.1**, the first fork revision on this base. The driver overrides `PackageVersion` and keeps upstream assembly versions and signing, including the DesignerSupport version exception. SkiaSharp and HarfBuzzSharp use the versions selected by upstream. [Distribution manifest](../build/Bilanciai/distribution.json) · [Patch register](BILANCIAI_PATCHES.md)
+**12.2.0.1** was published to the Bilanciai NuGet feed on **2026-11-30**. The tag `bilanciai/12.2.0.1` identifies the packaged source at `ccd38b90ac1e18ddf8b5a5778fcc21c10b1de0df`. A NuGet restore from an empty package cache with the HTTP cache disabled retrieved all 23 packages from the corporate feed. Every SHA-256 matched the archived manifest. [NuGet feed](https://artifacts.coopbilanciai.it/nuget/v3/index.json) · [12.2.0.1 package inventory](bilanciai-releases/12.2.0.1.json)
+
+The driver overrides `PackageVersion` and keeps upstream assembly versions and signing, including the DesignerSupport version exception. SkiaSharp and HarfBuzzSharp use the versions selected by upstream. [Distribution manifest](../build/Bilanciai/distribution.json) · [Patch register](BILANCIAI_PATCHES.md)
 
 ## Build the desktop packages
 

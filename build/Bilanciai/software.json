@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "state": "locally-verified-unreleased",
+  "state": "published",
   "upstream": {
     "tag": "12.2.0",
     "commit": "5d9e6d1b0e87337f74f233bead580db186412357"
