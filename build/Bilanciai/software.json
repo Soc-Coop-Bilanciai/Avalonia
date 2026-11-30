@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "state": "locally-verified-unreleased",
+  "upstream": {
+    "tag": "12.2.0",
+    "commit": "5d9e6d1b0e87337f74f233bead580db186412357"
+  },
+  "branch": "bilanciai/12.2.0",
+  "portedFrom": {
+    "branch": "bilanciai/12.1.5",
+    "commit": "4eafe47437ac3d3ea88ff62b465caf9afc7a4c77"
+  },
+  "functionalSourceCommit": "b56b72cc5b516e9d55f88327722a34180d75802b",
+  "sourceHeadIncludingAdditionalTests": "52e5b19c59acef9074a10258498c84d223054985",
+  "dependencyBaseline": {
+    "SkiaSharp": "3.119.4",
+    "HarfBuzzSharp": "8.3.1.3"
+  },
+  "runtimePolicy": {
+    "framebuffer": "upstream retained serial when selected by the application",
+    "frameRate": "upstream or application-owned",
+    "globalArmProfile": false,
+    "productionRasterProfiler": false,
+    "strokeCache": {
+      "enabledByDefault": true,
+      "diagnosticDisableEnvironment": "AVALONIA_STROKE_CACHE=0"
+    }
+  },
+  "series": [
+    {
+      "commit": "ed829660a818b1e538d2ebdf3affd1f95f83ca01",
+      "cherryPickedFrom": "0e5dc8ae421bac922b635eb25a148edf3d54b9cc",
+      "patchIds": [
+        "BIL-AVA-009"
+      ],
+      "role": "TextBlock layout reuse",
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "26c527653d20f76593d74f4b7e7a5b80d6950913",
+      "cherryPickedFrom": "84613f03d4d0d9d5c02e2ec56efbc1a21170a29b",
+      "patchIds": [
+        "BIL-AVA-001",
+        "BIL-AVA-007"
+      ],
+      "role": "Software stroke cache and native path lifetime on immutable geometry",
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "af3efa184b0c5ff2c166bc149978df6508875918",
+      "cherryPickedFrom": "ec6cc08c764b2cbeac6be976fafb152274dc4011",
+      "patchIds": [
+        "BIL-AVA-007"
+      ],
+      "role": "Framebuffer release on failed context creation",
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "eb443010e7355d433680ac3902835e81e397c18a",
+      "cherryPickedFrom": "04930d18e61fe8b75965cdc43cb49cc7a6fa9602",
+      "patchIds": [
+        "BIL-AVA-002"
+      ],
+      "role": "Shadow fidelity tests",
+      "testsOnly": true,
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "b56b72cc5b516e9d55f88327722a34180d75802b",
+      "cherryPickedFrom": "bd8cb4dfe64e5dc603835177e654ef004574315b",
+      "patchIds": [
+        "BIL-AVA-010"
+      ],
+      "role": "Carousel container ownership and transition cancellation",
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "b41d0a2ff11b372970044d8b2a2bc8cf2fcf2059",
+      "cherryPickedFrom": "6d20d22cad6dc3e5fc80be6ab26d1e265806fb76",
+      "patchIds": [
+        "BIL-AVA-008"
+      ],
+      "role": "Public geometry measurement regression on upstream immutable geometry",
+      "testsOnly": true,
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "52e5b19c59acef9074a10258498c84d223054985",
+      "cherryPickedFrom": "a3ecab8dfb3bebd8814f95d4b11250bddbff25c2",
+      "patchIds": [
+        "BIL-AVA-001",
+        "BIL-AVA-007"
+      ],
+      "role": "Closed-hole stroke parity and framebuffer recovery tests",
+      "testsOnly": true,
+      "requiresEarlierSeriesCommits": [
+        "26c527653d20f76593d74f4b7e7a5b80d6950913",
+        "af3efa184b0c5ff2c166bc149978df6508875918"
+      ]
+    }
+  ],
+  "packagingSeries": [
+    {
+      "commit": "c3c719c67d6d705fdbdfa2a0ea18f828a50169a6",
+      "cherryPickedFrom": "811e903b5d7ed8003b1d5c676a08c497a86f3dad",
+      "patchIds": [
+        "BIL-AVA-006"
+      ],
+      "role": "Desktop packaging"
+    },
+    {
+      "commit": "036ab8b23b84dc25b246d8c273587c8d01755d83",
+      "cherryPickedFrom": "f77959b2d5f6d656d727111651183461ae86ac76",
+      "patchIds": [
+        "BIL-AVA-006"
+      ],
+      "role": "Preserve designer dependencies and synchronize the NUKE schema"
+    }
+  ],
+  "patches": [
+    {
+      "id": "BIL-AVA-001",
+      "status": "adapt",
+      "note": "Use the immutable geometry's own bounded software stroke cache with the draw/eviction lock from 007."
+    },
+    {
+      "id": "BIL-AVA-002",
+      "status": "retire",
+      "note": "Keep eight image-blur fidelity cases. The mask substitution remains retired."
+    },
+    {
+      "id": "BIL-AVA-003",
+      "status": "retire",
+      "note": "Tiled repaint and fixed halos lacked general pixel parity."
+    },
+    {
+      "id": "BIL-AVA-004",
+      "status": "retire",
+      "note": "Use the independent harness for complete frame timing."
+    },
+    {
+      "id": "BIL-AVA-005",
+      "status": "retire",
+      "note": "Upstream and application timers own cadence."
+    },
+    {
+      "id": "BIL-AVA-006",
+      "status": "adapt",
+      "note": "Port the desktop build, designer cleanup, manifests and documentation to 12.2.0."
+    },
+    {
+      "id": "BIL-AVA-007",
+      "status": "adapt",
+      "note": "Keep native outline use and eviction under the same lock and retain independent framebuffer error cleanup."
+    },
+    {
+      "id": "BIL-AVA-008",
+      "status": "superseded",
+      "note": "Upstream #22247 replaces the geometry after editing. Retain length, point and segment regression coverage at the public API."
+    },
+    {
+      "id": "BIL-AVA-009",
+      "status": "carry",
+      "note": "Reuse TextBlock layout for matching effective constraints and supported alignment."
+    },
+    {
+      "id": "BIL-AVA-010",
+      "status": "carry",
+      "note": "Keep carousel own-container lifecycle and transition cancellation fixes."
+    },
+    {
+      "id": "BIL-AVA-011",
+      "status": "retire",
+      "note": "The experimental SHM backend remains retired."
+    }
+  ],
+  "qualification": {
+    "host": "Windows x64",
+    "sdk": "11.0.100",
+    "testRuntime": ".NET 10.0.15",
+    "skia": {
+      "passed": 856,
+      "skipped": 3,
+      "failed": 0
+    },
+    "focusedControls": {
+      "passed": 143,
+      "failed": 0
+    },
+    "desktop": {
+      "packagedCommit": "036ab8b23b84dc25b246d8c273587c8d01755d83",
+      "packageVersion": "12.2.0.1",
+      "packageCount": 23,
+      "strictApiAndAssemblyIdentityComparisons": 91
+    },
+    "targetHardware": "pending",
+    "consumerAcceptance": "pending"
+  }
+}
