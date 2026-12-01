@@ -426,7 +426,7 @@ namespace Avalonia
 
         /// <summary>
         /// Enables partial presentation when supported by the rendering backend.
-        /// Currently supported with <see cref="X11RenderingMode.Egl"/>.
+        /// Supported with <see cref="X11RenderingMode.Egl"/> and the software <see cref="UseXShmFramebuffer"/> backend.
         /// When <c>null</c>, uses the platform default, which is currently disabled.
         /// </summary>
         public bool? UsePartialPresentation { get; set; }

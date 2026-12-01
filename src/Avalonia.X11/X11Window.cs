@@ -250,7 +250,7 @@ namespace Avalonia.X11
             {
                 surfaces.Insert(0,
                     new X11ShmFramebufferSurface(_x11.DeferredDisplay, _renderHandle, visual, depth,
-                        platform.DeferredDisplayDispatcher));
+                        platform.DeferredDisplayDispatcher, _platform.Options.UsePartialPresentation == true));
             }
             
             if (egl != null)

@@ -42,6 +42,8 @@ namespace Avalonia.Skia
         private readonly SKPaint _boxShadowPaint = SKPaintCache.Shared.Get();
         private static SKShader? s_acrylicNoiseShader;
         private readonly ISkiaGpuRenderSession? _session;
+        internal IPartialPresentationFeature? FramebufferPartialPresentation { get; init; }
+
         private bool _leased;
         private bool _useOpacitySaveLayer;
         // Number of open intermediate layers (effect, opacity mask, PushLayer, opacity). Plain clip and
@@ -925,7 +927,10 @@ namespace Avalonia.Skia
         public object? GetFeature(Type t)
         {
             if (t == typeof(IPartialPresentationFeature))
-                return (_session as ISkiaGpuRenderSessionWithPartialPresentation)?.PartialPresentation;
+            {
+                return FramebufferPartialPresentation ?? (_session as ISkiaGpuRenderSessionWithPartialPresentation)?.PartialPresentation;
+            }
+
             if (t == typeof(ISkiaSharpApiLeaseFeature))
                 return new SkiaLeaseFeature(this);
             return null;

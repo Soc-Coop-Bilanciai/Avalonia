@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using Avalonia.Logging;
 using Avalonia.Platform;
 using Avalonia.Platform.Surfaces;
@@ -20,13 +21,14 @@ internal class X11ShmFramebufferRenderTarget : IFramebufferRenderTarget
     private const int MaxInFlight = 2;
 
     public X11ShmFramebufferRenderTarget(IntPtr deferredDisplay, IntPtr windowXId, IntPtr visual, int depth,
-        X11DeferredDisplayDispatcher dispatcher)
+        X11DeferredDisplayDispatcher dispatcher, bool usePartialPresentation)
     {
         _deferredDisplay = deferredDisplay;
         _windowXId = windowXId;
         _visual = visual;
         _depth = depth;
         _dispatcher = dispatcher;
+        _usePartialPresentation = usePartialPresentation;
     }
 
     private readonly IntPtr _deferredDisplay;
@@ -34,11 +36,15 @@ internal class X11ShmFramebufferRenderTarget : IFramebufferRenderTarget
     private readonly IntPtr _visual;
     private readonly int _depth;
     private readonly X11DeferredDisplayDispatcher _dispatcher;
+    private readonly bool _usePartialPresentation;
 
     private readonly Queue<X11ShmImage> _availableQueue = new();
     private PixelSize? _lastSize;
     private int _inFlight;
     private bool _isDisposed;
+    private bool _needsFullPresentation;
+
+    bool IFramebufferRenderTarget.SupportsPartialPresentation => _usePartialPresentation;
 
     public ILockedFramebuffer Lock(IRenderTarget.RenderTargetSceneInfo sceneInfo, out FramebufferLockProperties properties)
     {
@@ -67,6 +73,7 @@ internal class X11ShmFramebufferRenderTarget : IFramebufferRenderTarget
         if (_lastSize != size)
         {
             ClearAvailableQueue();
+            _needsFullPresentation = true;
         }
 
         _lastSize = size;
@@ -105,6 +112,11 @@ internal class X11ShmFramebufferRenderTarget : IFramebufferRenderTarget
         Logger.TryGet(LogEventLevel.Debug, LogArea.X11Platform)?.Log(this,
             "[X11ShmFramebufferRenderTarget] Completion, InFlight={InFlight}", _inFlight);
 
+        RecycleImage(image);
+    }
+
+    private void RecycleImage(X11ShmImage image)
+    {
         // Drop buffers that no longer match the current size (or belong to a disposed target) instead of
         // returning them to the reuse pool.
         if (_isDisposed || image.Size != _lastSize)
@@ -133,7 +145,7 @@ internal class X11ShmFramebufferRenderTarget : IFramebufferRenderTarget
         // completion is drained (see OnXShmCompletion).
     }
 
-    private sealed class X11ShmLockedFramebuffer : ILockedFramebuffer
+    private sealed class X11ShmLockedFramebuffer : ILockedFramebuffer, IPartialPresentationFeature
     {
         public X11ShmLockedFramebuffer(X11ShmFramebufferRenderTarget owner, X11ShmImage shmImage)
         {
@@ -143,6 +155,9 @@ internal class X11ShmFramebufferRenderTarget : IFramebufferRenderTarget
 
         private readonly X11ShmFramebufferRenderTarget _owner;
         private readonly X11ShmImage _image;
+        private bool _dirtyRectsSet;
+        private bool _succeeded;
+        private bool _disposed;
 
         public IntPtr Address => _image.ShmAddr;
         public PixelSize Size => _image.Size;
@@ -151,26 +166,67 @@ internal class X11ShmFramebufferRenderTarget : IFramebufferRenderTarget
         public PixelFormat Format => PixelFormat.Bgra8888;
         public AlphaFormat AlphaFormat => AlphaFormat.Premul;
 
-        public void Dispose() => SendRender();
+        public IPartialPresentationBuffer Buffer => _image;
 
-        private void SendRender()
+        public void SetDirtyRects(ReadOnlySpan<PixelRect> frameDirtyRects, ReadOnlySpan<PixelRect> bufferDirtyRects)
         {
-            var image = _image;
-            if (image.Put(_owner._windowXId))
+            _dirtyRectsSet = true;
+            var rects = _image.PresentationRects;
+            rects.Clear();
+            var bounds = new PixelRect(Size);
+            foreach (var rect in frameDirtyRects)
             {
-                // The request was accepted, so the server will emit a matching XShmCompletionEvent. Register a
-                // completion callback and count the frame as in flight only now, so a failed put can never leave
-                // the backpressure counter stuck (a frame that never completes would otherwise block Lock forever).
-                _owner._dispatcher.RegisterForShmCompletion(image.ShmSeg, () => _owner.OnXShmCompletion(image));
-                _owner.OnImageSubmitted();
-                Logger.TryGet(LogEventLevel.Debug, LogArea.X11Platform)?.Log(this, "[X11ShmLockedFramebuffer] SendRender XShmPutImage");
+                var clipped = rect.Intersect(bounds);
+                if (clipped.Width > 0 && clipped.Height > 0)
+                {
+                    rects.Add(clipped);
+                }
             }
-            else
+
+            Logger.TryGet(LogEventLevel.Debug, LogArea.X11Platform)?.Log(this,
+                "XShm damage: frame={Frame} buffer={Buffer}", frameDirtyRects.Length, bufferDirtyRects.Length);
+        }
+
+        public void Succeeded() => _succeeded = true;
+
+        public void Dispose()
+        {
+            if (_disposed)
             {
-                // No completion will arrive for a failed put; drop the image so it never counts toward backpressure.
+                return;
+            }
+
+            _disposed = true;
+            if (_owner._usePartialPresentation && !_succeeded)
+            {
+                _image.Dispose();
+                return;
+            }
+
+            ReadOnlySpan<PixelRect> rects = _dirtyRectsSet && !_owner._needsFullPresentation
+                ? CollectionsMarshal.AsSpan(_image.PresentationRects)
+                : [new PixelRect(Size)];
+            if (rects.IsEmpty)
+            {
+                _owner.RecycleImage(_image);
+                return;
+            }
+
+            if (!_image.Put(_owner._windowXId, rects))
+            {
                 Logger.TryGet(LogEventLevel.Warning, LogArea.X11Platform)?.Log(this, "[X11ShmLockedFramebuffer] XShmPutImage failed, dropping image");
-                image.Dispose();
+                _image.Dispose();
+                if (_owner._usePartialPresentation)
+                {
+                    throw new RenderTargetCorruptedException("XShmPutImage failed during partial presentation.");
+                }
+
+                return;
             }
+
+            _owner._needsFullPresentation = false;
+            _owner._dispatcher.RegisterForShmCompletion(_image.ShmSeg, () => _owner.OnXShmCompletion(_image));
+            _owner.OnImageSubmitted();
         }
     }
 }

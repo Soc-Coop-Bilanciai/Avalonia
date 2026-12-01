@@ -1,14 +1,16 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 using Avalonia.Logging;
+using Avalonia.Platform;
 using System.Runtime.InteropServices;
 using static Avalonia.X11.LibC;
 using static Avalonia.X11.XLib;
 
 namespace Avalonia.X11.XShm;
 
-internal unsafe class X11ShmImage : IDisposable
+internal sealed unsafe class X11ShmImage : IDisposable, IPartialPresentationBuffer
 {
     private readonly IntPtr _deferredDisplay;
     private XImage* _shmImage;
@@ -62,20 +64,51 @@ internal unsafe class X11ShmImage : IDisposable
 
     public PixelSize Size { get; }
 
+    // The image is exclusively owned by its lock until submission, then by the X server until completion.
+    public List<PixelRect> PresentationRects { get; } = new(1);
+
+    public bool IsValid => _disposed == 0;
+
+    public bool Equals(IPartialPresentationBuffer? other) => ReferenceEquals(this, other);
+
     public UIntPtr ShmSeg => _shmSegmentInfo->shmseg;
 
     /// <summary>
     /// Submits this image to the given window via XShmPutImage and requests a completion event. Returns
     /// false if the server rejected the request, in which case no completion event will be delivered.
     /// </summary>
-    public bool Put(IntPtr windowXId)
+    public bool Put(IntPtr windowXId, ReadOnlySpan<PixelRect> rects)
     {
         var gc = XCreateGC(_deferredDisplay, windowXId, 0, IntPtr.Zero);
-        var status = XShmPutImage(_deferredDisplay, windowXId, gc, (XImage*)_shmImage, 0, 0, 0, 0, (uint)Size.Width,
-            (uint)Size.Height, send_event: true);
-        XFlush(_deferredDisplay);
-        XFreeGC(_deferredDisplay, gc);
-        return status != 0;
+        try
+        {
+            for (var i = 0; i < rects.Length; i++)
+            {
+                var rect = rects[i];
+                // Requests on this connection are ordered. One completion fences all reads of this image.
+                var status = XShmPutImage(_deferredDisplay, windowXId, gc, _shmImage,
+                    rect.X, rect.Y, rect.X, rect.Y, (uint)rect.Width, (uint)rect.Height,
+                    send_event: i == rects.Length - 1);
+                if (status == 0)
+                {
+                    if (i > 0)
+                    {
+                        XSync(_deferredDisplay, false);
+                    }
+
+                    return false;
+                }
+
+                Logger.TryGet(LogEventLevel.Debug, LogArea.X11Platform)?.Log(this, "XShmPutImage rect={Rect}", rect);
+            }
+
+            XFlush(_deferredDisplay);
+            return true;
+        }
+        finally
+        {
+            XFreeGC(_deferredDisplay, gc);
+        }
     }
 
     public void Dispose()

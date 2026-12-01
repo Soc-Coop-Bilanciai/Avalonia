@@ -22,6 +22,9 @@ namespace Avalonia.Platform.Surfaces
         ILockedFramebuffer Lock(IRenderTarget.RenderTargetSceneInfo sceneInfo, out FramebufferLockProperties properties);
 
         bool RetainsFrameContents => false;
+
+        // When enabled, each locked framebuffer implements IPartialPresentationFeature.
+        internal bool SupportsPartialPresentation => false;
     }
     
     [PrivateApi]
