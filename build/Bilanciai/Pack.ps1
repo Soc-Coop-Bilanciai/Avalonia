@@ -20,6 +20,8 @@ try {
     if (git status --porcelain --untracked-files=normal) { throw 'Commit the release sources before packing.' }
     $sourceCommit = (git rev-parse HEAD).Trim()
     $runtimePaths = @('src/Avalonia.Controls/TextBlock.cs', 'src/Avalonia.Controls/VirtualizingCarouselPanel.cs',
+        'src/Avalonia.Base/Platform/Surfaces/IFramebufferPlatformSurface.cs',
+        'src/Avalonia.X11/X11Window.cs', 'src/Avalonia.X11/X11Platform.cs', 'src/Avalonia.X11/XShm',
         'src/Skia/Avalonia.Skia/DrawingContextImpl.cs', 'src/Skia/Avalonia.Skia/FramebufferRenderTarget.cs',
         'src/Skia/Avalonia.Skia/GeometryImpl.cs', 'Directory.Packages.props',
         'src/Skia/Avalonia.Skia/Avalonia.Skia.csproj', 'src/HarfBuzz/Avalonia.HarfBuzz/Avalonia.HarfBuzz.csproj')
