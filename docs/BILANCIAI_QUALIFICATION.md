@@ -43,3 +43,5 @@ The standard weighing application starts once per terminal power cycle and runs 
 The upstream target defers disposal of in-flight buffers until a completion event is drained. Draining normally happens on the next framebuffer lock, which may never occur after the last window closes. The image marks its segment for removal during disposal. This is consistent with the residual segments observed at exit. [SHM target disposal](../src/Avalonia.X11/XShm/X11ShmFramebufferRenderTarget.cs) · [SHM image disposal](../src/Avalonia.X11/XShm/X11ShmImage.cs)
 
 The ten-second trials do not establish memory behavior over a full power cycle. Physical-panel timing and end-to-end acceptance in the complete NextFramework and ScreenKeyboard applications remain open. The 12.2.0 and 12.1.5 qualification records apply to their original builds.
+
+The experimental branch also measures partial XShm presentation against the published full-frame XShm backend after a 60-second warm-up. [Dirty rectangles on cb-next](bilanciai-releases/12.2.1-xshm-dirty-rect.md)
