@@ -1,0 +1,43 @@
+# Bilanciai 12.2.1 qualification
+
+The local candidate **12.2.1.1** was built from `72769e4432abfd5459ddfd6d069d3d6d59917f75` on 2026-12-01. The runtime and regression series ends at `eb593e254`. Both submodules match the official 12.2.1 gitlinks. [Patch register](BILANCIAI_PATCHES.md) · [Package inventory](bilanciai-releases/12.2.1.1.json)
+
+| Release check | Result |
+| --- | --- |
+| Skia, Release, Windows x64, net10.0, stroke cache enabled | 888 passed, 11 skipped, 0 failed. The skips cover platform/font availability and one profiling-only test. |
+| TextBlock, Carousel and VirtualizingCarouselPanel, including nested test classes | 154 passed, 0 failed. An embedded control can resize between measure and arrange and can read the current text width during remeasurement. |
+| Desktop packaging in a clean clone | 23 NuGets, SDK 11.0.100. The driver verified package closure, commit provenance, Bun and the official macOS dylib. |
+| Strict ApiCompat and assembly identities against official 12.2.1 packages | All 91 lib/ref assets matched across the 23 package IDs. The comparison used the same asset paths and no suppressions. |
+
+## X11 shared memory
+
+NextFramework selects software rendering on ARM64 and sets `UseRetainedFramebuffer = true`. With the upstream opt-in set to true, a 32-bit TrueColor window on an X server advertising MIT-SHM takes the shared-memory surface ahead of the serial framebuffer. EGL and GLX keep priority when enabled. If the visual or extension check fails, the serial framebuffer still honors the retained setting. An allocation or attachment failure after selection has no automatic switch back to that surface. [12.2 release notes](https://avaloniaui.net/blog/release-12-2) · [Surface selection](../src/Avalonia.X11/X11Window.cs) · [SHM image allocation](../src/Avalonia.X11/XShm/X11ShmImage.cs)
+
+Skia still draws to a CPU surface in premultiplied BGRA8888. It recreates the drawing surface when the framebuffer address changes. The stroke cache belongs to the geometry, and the fork's lock cleanup applies to either framebuffer. On SHM, disposing a lock submits its buffer, so a failed drawing-context creation can also submit an unfinished frame. The target reports no retained content. The compositor therefore normally keeps an intermediate layer and blits it to the output, while SHM avoids sending the image bytes through the X socket and allows up to two submissions in flight. [Skia framebuffer](../src/Skia/Avalonia.Skia/FramebufferRenderTarget.cs) · [SHM target](../src/Avalonia.X11/XShm/X11ShmFramebufferRenderTarget.cs) · [Compositor](../src/Avalonia.Base/Rendering/Composition/Server/ServerCompositionTarget.cs)
+
+### Device and workload
+
+The development cb-next ran Yocto on an i.MX8M Mini, ARM64, .NET 10.0.15. Its normal X display advertised MIT-SHM 1.2 and a 32-bit TrueColor visual. Measurements used a private Xwayland 23.2.5 display on the same board, backed by Weston 12.0.4 with Pixman. This exercised the X server and kept the physical panel available.
+
+The dashboard came from the NextFramework software benchmark at `a081f1405d33f9a4d16db59f69166ff52b708624`. One workload animated the full dashboard. The other held it still and updated a 160 × 48 weight readout. Both requested 24 updates per second at 1024 × 600, scale 1, using the candidate NuGets and their pinned ARM64 native dependencies. Both set `RenderingMode = [X11RenderingMode.Software]` and `UseRetainedFramebuffer = true`. The only A/B switch was `UseXShmFramebuffer`. Each pair ran in a fresh process in A/B, B/A, A/B order, with three seconds of warm-up and ten seconds of measurement per process.
+
+The frame interval runs between successive Skia draw callbacks and includes the preceding frame's disposal and any wait for a free buffer. Panel presentation latency is outside this measurement. Fixed-phase captures ran separately with diagnostic logging. They checked Skia pixels, server-side window pixels via `XGetImage`, and actual SHM submission and completion events.
+
+### Results
+
+The table gives the median of three runs per mode. Xwayland CPU is measured as a percentage of one core. All 12 timed trials used Skia CPU raster and completed without application errors. [Per-run measurements](bilanciai-releases/12.2.1.1-x11.csv)
+
+| Scene | Transport | FPS | Frame interval p95 (ms) | App CPU (ms/frame) | Xwayland CPU | App RSS (MiB) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Animated dashboard | Retained | 7.99 | 141.7 | 274.8 | 7.2% | 117.8 |
+| Animated dashboard | XShm | 8.09 | 137.7 | 278.8 | 3.6% | 121.8 |
+| Weight readout | Retained | 23.76 | 55.0 | 55.8 | 21.3% | 108.3 |
+| Weight readout | XShm | 23.71 | 54.4 | 58.8 | 10.0% | 118.3 |
+
+Both transports produced identical pixels in the two fixed-phase scenes, including the final X window at depth 32. The SHA-256 values of its pixels were `6F878A15BF509C5EC2EDF1E022BFDE31519BB5393B8764FD8EE6011FB409C562` for the dashboard and `A7AAA4BEE70F279785F0A78FF6E7844CC2561AE25D0D3F32AAF09B4AEAC0FFC0` for the readout. A separate dashboard capture with official 12.2.1 packages also matched the fork's Skia PNG byte for byte.
+
+**Keep the retained framebuffer on cb-next.** XShm roughly halved Xwayland CPU, with little change in frame rate and higher application RSS. After normal process exit, all eight fork SHM runs (including captures) left one or two unattached System V segments of 2,457,600 bytes each. All eight retained runs left zero. A normal exit with the official 12.2.1 packages also left one segment. The runner removed the unused segments owned by each trial process.
+
+The upstream target defers disposal of in-flight buffers until a completion event is drained. Draining normally happens on the next framebuffer lock, which may never occur after the last window closes. The image marks its segment for removal during disposal. This matches the observed lifetime issue and makes shutdown cleanup a condition for enabling the option on deployed terminals. [SHM target disposal](../src/Avalonia.X11/XShm/X11ShmFramebufferRenderTarget.cs) · [SHM image disposal](../src/Avalonia.X11/XShm/X11ShmImage.cs)
+
+Physical-panel timing and end-to-end acceptance in the complete NextFramework and ScreenKeyboard applications remain open. The 12.2.0 and 12.1.5 qualification records apply to their original builds.

@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "state": "locally-qualified",
+  "upstream": {
+    "tag": "12.2.1",
+    "commit": "f82550b9cd828c89a362de308cf57e433b6f147f"
+  },
+  "branch": "bilanciai/12.2.1",
+  "portedFrom": {
+    "branch": "bilanciai/12.2.0",
+    "commit": "e30961005f744c4091d80ceeb536aeacf3e98d92"
+  },
+  "functionalSourceCommit": "0d4b0769ccdba0c0022a53b067c18e60c12a2778",
+  "sourceHeadIncludingAdditionalTests": "eb593e25491e3f6480143b9d496a93db5b074e89",
+  "dependencyBaseline": {
+    "SkiaSharp": "3.119.4",
+    "HarfBuzzSharp": "8.3.1.3"
+  },
+  "runtimePolicy": {
+    "framebuffer": "Application-selected. Retained XPutImage is the NextFramework ARM64 baseline. The upstream MIT-SHM option selects a non-retained software target on eligible X11 windows.",
+    "frameRate": "upstream or application-owned",
+    "globalArmProfile": false,
+    "productionRasterProfiler": false,
+    "strokeCache": {
+      "enabledByDefault": true,
+      "diagnosticDisableEnvironment": "AVALONIA_STROKE_CACHE=0"
+    }
+  },
+  "series": [
+    {
+      "commit": "6fb2fb958a30785a324ce5b576602b85b6915a60",
+      "cherryPickedFrom": "ed829660a818b1e538d2ebdf3affd1f95f83ca01",
+      "patchIds": [
+        "BIL-AVA-009"
+      ],
+      "role": "TextBlock layout reuse",
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "7f9fcb3d9df913e07385c7bf8903312608dec454",
+      "cherryPickedFrom": "26c527653d20f76593d74f4b7e7a5b80d6950913",
+      "patchIds": [
+        "BIL-AVA-001",
+        "BIL-AVA-007"
+      ],
+      "role": "Software stroke cache and native path lifetime on immutable geometry",
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "ca1970a63acb274f6a467846563aad30ca8ca218",
+      "cherryPickedFrom": "af3efa184b0c5ff2c166bc149978df6508875918",
+      "patchIds": [
+        "BIL-AVA-007"
+      ],
+      "role": "Framebuffer release on failed context creation",
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "6e25d2230a0ad0cf20a615a30281faa4b662ac9f",
+      "cherryPickedFrom": "eb443010e7355d433680ac3902835e81e397c18a",
+      "patchIds": [
+        "BIL-AVA-002"
+      ],
+      "role": "Shadow fidelity tests",
+      "testsOnly": true,
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "0d4b0769ccdba0c0022a53b067c18e60c12a2778",
+      "cherryPickedFrom": "b56b72cc5b516e9d55f88327722a34180d75802b",
+      "patchIds": [
+        "BIL-AVA-010"
+      ],
+      "role": "Carousel container ownership and transition cancellation",
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "5346ed2d7c9f642ec8552ab5dc5825172dafac44",
+      "cherryPickedFrom": "b41d0a2ff11b372970044d8b2a2bc8cf2fcf2059",
+      "patchIds": [
+        "BIL-AVA-008"
+      ],
+      "role": "Public geometry measurement regression on upstream immutable geometry",
+      "testsOnly": true,
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "eb593e25491e3f6480143b9d496a93db5b074e89",
+      "cherryPickedFrom": "52e5b19c59acef9074a10258498c84d223054985",
+      "patchIds": [
+        "BIL-AVA-001",
+        "BIL-AVA-007"
+      ],
+      "role": "Closed-hole stroke parity and framebuffer recovery tests",
+      "testsOnly": true,
+      "requiresEarlierSeriesCommits": [
+        "7f9fcb3d9df913e07385c7bf8903312608dec454",
+        "ca1970a63acb274f6a467846563aad30ca8ca218"
+      ]
+    }
+  ],
+  "packagingSeries": [
+    {
+      "commit": "3bd04145d2457c9be1c63b19b410bfcadf128257",
+      "cherryPickedFrom": "c3c719c67d6d705fdbdfa2a0ea18f828a50169a6",
+      "patchIds": [
+        "BIL-AVA-006"
+      ],
+      "role": "Desktop packaging"
+    },
+    {
+      "commit": "fccd4d9ff8865b7785e176f2cb11a89ac534ec65",
+      "cherryPickedFrom": "036ab8b23b84dc25b246d8c273587c8d01755d83",
+      "patchIds": [
+        "BIL-AVA-006"
+      ],
+      "role": "Preserve designer dependencies and synchronize the NUKE schema"
+    }
+  ],
+  "patches": [
+    {
+      "id": "BIL-AVA-001",
+      "status": "adapt",
+      "note": "Use the immutable geometry's own bounded software stroke cache with the draw/eviction lock from 007."
+    },
+    {
+      "id": "BIL-AVA-002",
+      "status": "retire",
+      "note": "Keep eight image-blur fidelity cases. The mask substitution remains retired."
+    },
+    {
+      "id": "BIL-AVA-003",
+      "status": "retire",
+      "note": "Tiled repaint and fixed halos lacked general pixel parity."
+    },
+    {
+      "id": "BIL-AVA-004",
+      "status": "retire",
+      "note": "Use the independent harness for complete frame timing."
+    },
+    {
+      "id": "BIL-AVA-005",
+      "status": "retire",
+      "note": "Upstream and application timers own cadence."
+    },
+    {
+      "id": "BIL-AVA-006",
+      "status": "adapt",
+      "note": "Retain the desktop build and pin the distribution to 12.2.1."
+    },
+    {
+      "id": "BIL-AVA-007",
+      "status": "adapt",
+      "note": "Keep native outline use and eviction under the same lock and retain independent framebuffer error cleanup."
+    },
+    {
+      "id": "BIL-AVA-008",
+      "status": "superseded",
+      "note": "Upstream #22247 replaces the geometry after editing. Retain length, point and segment regression coverage at the public API."
+    },
+    {
+      "id": "BIL-AVA-009",
+      "status": "adapt",
+      "note": "Publish the arranged constraint before remeasuring embedded controls. Reuse the layout only for unchanged inline sizes, constraints and supported alignment."
+    },
+    {
+      "id": "BIL-AVA-010",
+      "status": "carry",
+      "note": "Keep carousel own-container lifecycle and transition cancellation fixes."
+    },
+    {
+      "id": "BIL-AVA-011",
+      "status": "retire",
+      "note": "Keep the private SHM implementation retired. Use the independent upstream X11PlatformOptions.UseXShmFramebuffer opt-in for evaluation."
+    }
+  ],
+  "qualification": {
+    "host": "Windows x64",
+    "sdk": "11.0.100",
+    "testRuntime": ".NET 10.0.15",
+    "skia": {
+      "passed": 888,
+      "skipped": 11,
+      "failed": 0
+    },
+    "focusedControls": {
+      "passed": 154,
+      "failed": 0
+    },
+    "desktop": {
+      "packagedCommit": "72769e4432abfd5459ddfd6d069d3d6d59917f75",
+      "packageVersion": "12.2.1.1",
+      "packageCount": 23,
+      "strictApiAndAssemblyIdentityComparisons": 91
+    },
+    "targetHardware": "cb-next i.MX8M Mini, isolated Xwayland 23.2.5. Twelve ARM64 trials and fixed-phase X11 window captures on 12.2.1.1. Physical-panel timing pending.",
+    "x11SharedMemory": {
+      "serverExtensionVersion": "1.2",
+      "windowDepth": 32,
+      "pixelParityInBothScenes": true,
+      "unusedSegmentsAfterRetainedExit": 0,
+      "unusedSegmentsAfterShmExit": [1, 2],
+      "bytesPerSegment": 2457600,
+      "unusedSegmentsAfterOfficialShmExit": 1,
+      "measurementFile": "docs/bilanciai-releases/12.2.1.1-x11.csv",
+      "decision": "Keep the retained framebuffer on cb-next."
+    },
+    "consumerAcceptance": "pending"
+  }
+}
