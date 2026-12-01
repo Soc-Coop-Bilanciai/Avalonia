@@ -42,6 +42,7 @@ namespace Avalonia.Skia
 
         public RenderTargetProperties Properties => new()
         {
+            SupportsPartialPresentation = _renderTarget?.SupportsPartialPresentation == true,
             RetainsPreviousFrameContents = !_hadConversionShim
                                            && _renderTarget?.RetainsFrameContents == true,
             IsSuitableForDirectRendering = true
@@ -86,7 +87,20 @@ namespace Avalonia.Skia
                     PreviousFrameIsRetained = !_hadConversionShim && lockProperties.PreviousFrameIsRetained
                 };
 
-                return new DrawingContextImpl(createInfo, _preFramebufferCopyHandler, canvas, framebuffer);
+                IPartialPresentationFeature? partialPresentation = null;
+                if (_renderTarget.SupportsPartialPresentation)
+                {
+                    partialPresentation = (IPartialPresentationFeature)framebuffer;
+                    if (_conversionShim != null)
+                    {
+                        partialPresentation = new UntrackedFramebuffer(partialPresentation);
+                    }
+                }
+
+                return new DrawingContextImpl(createInfo, _preFramebufferCopyHandler, canvas, framebuffer)
+                {
+                    FramebufferPartialPresentation = partialPresentation
+                };
             }
             catch
             {
@@ -164,6 +178,17 @@ namespace Avalonia.Skia
             _framebufferSurface?.Dispose();
             _framebufferSurface = null;
             _currentFramebufferAddress = IntPtr.Zero;
+        }
+
+        // A conversion surface can be recreated between locks on the same native buffer.
+        private sealed class UntrackedFramebuffer(IPartialPresentationFeature feature) : IPartialPresentationFeature
+        {
+            public IPartialPresentationBuffer? Buffer => null;
+
+            public void SetDirtyRects(ReadOnlySpan<PixelRect> frameDirtyRects, ReadOnlySpan<PixelRect> bufferDirtyRects)
+                => feature.SetDirtyRects(frameDirtyRects, bufferDirtyRects);
+
+            public void Succeeded() => feature.Succeeded();
         }
 
         /// <summary>
