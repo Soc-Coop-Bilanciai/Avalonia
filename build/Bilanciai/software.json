@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "state": "prepared",
+  "state": "published",
   "upstream": {
     "tag": "12.2.1",
     "commit": "f82550b9cd828c89a362de308cf57e433b6f147f"
@@ -210,7 +210,11 @@
     },
     "desktop": {
       "packageVersion": "12.2.1.2",
-      "status": "pending"
+      "packagedCommit": "227f4275145a69cfbe57976dca50d27a9c866e5f",
+      "packageCount": 23,
+      "strictApiAndAssemblyIdentityComparisons": 91,
+      "verifiedFeedPackageHashes": 23,
+      "consumerSmoke": "A net10.0 Avalonia.Desktop consumer compiled the terminal X11 options and resolved all ten fork packages from the corporate feed at 12.2.1.2."
     },
     "targetHardware": "cb-next i.MX8M Mini, four ARM64 cores, isolated Xwayland 23.2.5. Physical-panel timing pending.",
     "x11SharedMemory": {

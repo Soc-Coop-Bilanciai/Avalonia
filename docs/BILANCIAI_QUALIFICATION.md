@@ -6,6 +6,8 @@ The integrated commit `ae7009439` has the same Git tree as the measured commit `
 
 The integrated source passed the Skia suite (891 passed, 11 skipped), the affected Controls tests (154 passed) and the compositor damage-history tests (7 passed) on Windows x64, net10.0. A replay of the eight runtime/test commits and three packaging commits from the official 12.2.1 tag reproduced the integrated runtime, tests and packaging code. [Replay instructions](BILANCIAI_SOFTWARE_PORT.md)
 
+The clean desktop build at `227f42751` produced 23 NuGets. All 91 public implementation and reference assemblies passed strict ApiCompat against official 12.2.1 and retained their assembly identities. A fresh restore from the corporate feed matched the SHA-256 for all 23 published packages. A separate net10.0 consumer compiled the three terminal X11 options through `Avalonia.Desktop`, resolving all ten fork packages it used at 12.2.1.2. [Release inventory](bilanciai-releases/12.2.1.2.json)
+
 ## 12.2.1.1 full-frame XShm baseline
 
 Release **12.2.1.1** was built from `72769e4432abfd5459ddfd6d069d3d6d59917f75` on 2026-12-01. The runtime and regression series ends at `eb593e254`. Both submodules match the official 12.2.1 gitlinks. [Patch register](BILANCIAI_PATCHES.md) · [Package inventory](bilanciai-releases/12.2.1.1.json)

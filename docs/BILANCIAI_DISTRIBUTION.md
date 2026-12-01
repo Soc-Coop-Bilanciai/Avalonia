@@ -1,5 +1,7 @@
 # Bilanciai desktop distribution for Avalonia 12.2.1
 
+All **23 desktop packages at 12.2.1.2** were published on **2026-12-01**. The annotated tag `bilanciai/12.2.1.2` points to the packaged commit `227f4275145a69cfbe57976dca50d27a9c866e5f`. An empty-cache restore from the corporate feed matched every archived SHA-256. The 23 symbol packages are archived alongside the local release. [Package inventory](bilanciai-releases/12.2.1.2.json) · [NuGet feed](https://artifacts.coopbilanciai.it/nuget/v3/index.json)
+
 Revision **12.2.1.2** adds partial presentation to the software XShm backend. On ARM64 weighing terminals, select `X11RenderingMode.Software` and set both `X11PlatformOptions.UseXShmFramebuffer` and `UsePartialPresentation` to true. Keep `UseRetainedFramebuffer = true` for the serial fallback. Applications that enable only XShm keep full-frame presentation. [Configuration and cb-next results](bilanciai-releases/12.2.1-xshm-dirty-rect.md)
 
 ## Build the desktop packages
