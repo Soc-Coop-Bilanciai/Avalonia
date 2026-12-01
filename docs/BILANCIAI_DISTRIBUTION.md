@@ -1,6 +1,6 @@
 # Bilanciai desktop distribution for Avalonia 12.2.1
 
-The 23 desktop NuGets for **12.2.1.1** were published to the Bilanciai feed on **2026-12-01**. The tag `bilanciai/12.2.1.1` identifies the packaged commit `72769e4432abfd5459ddfd6d069d3d6d59917f75`. A restore from the corporate feed into an empty package cache, with the HTTP cache disabled, matched all 23 archived SHA-256 values. The symbol packages remain available locally. [NuGet feed](https://artifacts.coopbilanciai.it/nuget/v3/index.json) · [Package inventory](bilanciai-releases/12.2.1.1.json) · [Qualification](BILANCIAI_QUALIFICATION.md)
+Revision **12.2.1.2** adds partial presentation to the software XShm backend. On ARM64 weighing terminals, select `X11RenderingMode.Software` and set both `X11PlatformOptions.UseXShmFramebuffer` and `UsePartialPresentation` to true. Keep `UseRetainedFramebuffer = true` for the serial fallback. Applications that enable only XShm keep full-frame presentation. [Configuration and cb-next results](bilanciai-releases/12.2.1-xshm-dirty-rect.md)
 
 ## Build the desktop packages
 
@@ -14,13 +14,19 @@ $env:NUGET_PACKAGES = (dotnet nuget locals global-packages --list).Split(' ', 2)
 
 The driver uses the official Avalonia.Native **12.2.1** macOS dylib, checks its bytes in the final package, and validates source provenance and internal dependency versions. Only the NuGet version is overridden. Assembly identities, the DesignerSupport version, upstream SkiaSharp, HarfBuzzSharp and independently versioned dependencies follow the official release. The output is `artifacts/nuget`. [Distribution manifest](../build/Bilanciai/distribution.json) · [Build driver](../build/Bilanciai/Pack.ps1)
 
+## Publish and verify
+
+1. Use the generated `artifacts/nuget/bilanciai-release.json` to identify the exact package files and the packaged source (`forkCommit`). Compare the public API and identities of each `lib/` and `ref/` assembly with the matching official package. Preserve the packages, symbols and manifest together.
+2. Tag `forkCommit` with the annotated `bilanciai/<four-part version>` tag and push the release branch and tag. Publish the inventory's `.nupkg` files to the corporate feed with `dotnet nuget push` and `--no-symbols`. For an interrupted upload, compare each existing package with its recorded SHA-256 before resuming.
+3. Restore all inventory IDs at the exact version from the corporate source into an empty package cache with `--no-http-cache`. Check the 23 restored file hashes against the manifest. Commit that manifest under `docs/bilanciai-releases/<version>.json` and record the results on the release branch. [NuGet feed](https://artifacts.coopbilanciai.it/nuget/v3/index.json)
+
 ## Consumer versions
 
 Restore the published packages from the corporate feed. Use the same properties for restore, build, test and publish.
 
 | Consumer | Properties |
 | --- | --- |
-| NextFramework | `-p:AvaloniaUpstreamVersion=12.2.1 -p:AvaloniaForkRevision=1` |
-| ScreenKeyboard | `-p:AvaloniaPackageVersion=12.2.1.1` |
+| NextFramework | `-p:AvaloniaUpstreamVersion=12.2.1 -p:AvaloniaForkRevision=2` |
+| ScreenKeyboard | `-p:AvaloniaPackageVersion=12.2.1.2` |
 
-The porting baseline was **12.2.0.1**. Its original inventory and the earlier 12.1.5.2 inventory remain available. [12.2.0.1 archive](bilanciai-releases/12.2.0.1.json) · [12.1.5.2 archive](bilanciai-releases/12.1.5.2.json)
+Earlier inventories identify the original package bytes. [12.2.1.1 archive](bilanciai-releases/12.2.1.1.json) · [12.2.0.1 archive](bilanciai-releases/12.2.0.1.json) · [12.1.5.2 archive](bilanciai-releases/12.1.5.2.json)

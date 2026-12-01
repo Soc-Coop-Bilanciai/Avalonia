@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "state": "published",
+  "state": "prepared",
   "upstream": {
     "tag": "12.2.1",
     "commit": "f82550b9cd828c89a362de308cf57e433b6f147f"
@@ -10,14 +10,14 @@
     "branch": "bilanciai/12.2.0",
     "commit": "e30961005f744c4091d80ceeb536aeacf3e98d92"
   },
-  "functionalSourceCommit": "0d4b0769ccdba0c0022a53b067c18e60c12a2778",
-  "sourceHeadIncludingAdditionalTests": "eb593e25491e3f6480143b9d496a93db5b074e89",
+  "functionalSourceCommit": "ae70094396abedc8d3179f69ee2671b202cb027d",
+  "sourceHeadIncludingAdditionalTests": "ae70094396abedc8d3179f69ee2671b202cb027d",
   "dependencyBaseline": {
     "SkiaSharp": "3.119.4",
     "HarfBuzzSharp": "8.3.1.3"
   },
   "runtimePolicy": {
-    "framebuffer": "Application-selected. For ARM64 X11 software weighing terminals, enable UseXShmFramebuffer and keep UseRetainedFramebuffer enabled for the serial fallback on ineligible windows.",
+    "framebuffer": "For ARM64 X11 software weighing terminals, enable UseXShmFramebuffer and UsePartialPresentation. Keep UseRetainedFramebuffer enabled for the serial fallback on ineligible windows.",
     "frameRate": "upstream or application-owned",
     "globalArmProfile": false,
     "productionRasterProfiler": false,
@@ -97,6 +97,13 @@
         "7f9fcb3d9df913e07385c7bf8903312608dec454",
         "ca1970a63acb274f6a467846563aad30ca8ca218"
       ]
+    },
+    {
+      "commit": "ae70094396abedc8d3179f69ee2671b202cb027d",
+      "cherryPickedFrom": "f742881dff40a894a6d4652e6a348a502b7c8faf",
+      "patchIds": ["BIL-AVA-012"],
+      "role": "Partial presentation in the upstream XShm software framebuffer and Skia lock regressions",
+      "requiresEarlierSeriesCommits": ["ca1970a63acb274f6a467846563aad30ca8ca218"]
     }
   ],
   "packagingSeries": [
@@ -115,6 +122,11 @@
         "BIL-AVA-006"
       ],
       "role": "Preserve designer dependencies and synchronize the NUKE schema"
+    },
+    {
+      "commit": "56d2177d1c51b2ebd014fc5c722777f485c4e9ee",
+      "patchIds": ["BIL-AVA-006"],
+      "role": "Verify qualified X11 framebuffer sources when packing"
     }
   ],
   "patches": [
@@ -172,6 +184,11 @@
       "id": "BIL-AVA-011",
       "status": "retire",
       "note": "Keep the private SHM implementation retired. Avalonia provides the upstream X11PlatformOptions.UseXShmFramebuffer option."
+    },
+    {
+      "id": "BIL-AVA-012",
+      "status": "carry",
+      "note": "Pass compositor damage through Skia to upstream XShm. Repair the acquired image by its history and present only current window damage with one completion per submitted image."
     }
   ],
   "qualification": {
@@ -179,7 +196,7 @@
     "sdk": "11.0.100",
     "testRuntime": ".NET 10.0.15",
     "skia": {
-      "passed": 888,
+      "passed": 891,
       "skipped": 11,
       "failed": 0
     },
@@ -187,14 +204,17 @@
       "passed": 154,
       "failed": 0
     },
-    "desktop": {
-      "packagedCommit": "72769e4432abfd5459ddfd6d069d3d6d59917f75",
-      "packageVersion": "12.2.1.1",
-      "packageCount": 23,
-      "strictApiAndAssemblyIdentityComparisons": 91
+    "partialPresentationHistory": {
+      "passed": 7,
+      "failed": 0
     },
-    "targetHardware": "cb-next i.MX8M Mini, isolated Xwayland 23.2.5. Twelve ARM64 trials and fixed-phase X11 window captures on 12.2.1.1. Physical-panel timing pending.",
+    "desktop": {
+      "packageVersion": "12.2.1.2",
+      "status": "pending"
+    },
+    "targetHardware": "cb-next i.MX8M Mini, four ARM64 cores, isolated Xwayland 23.2.5. Physical-panel timing pending.",
     "x11SharedMemory": {
+      "packageVersion": "12.2.1.1",
       "serverExtensionVersion": "1.2",
       "windowDepth": 32,
       "pixelParityInBothScenes": true,
@@ -204,6 +224,17 @@
       "unusedSegmentsAfterOfficialShmExit": 1,
       "measurementFile": "docs/bilanciai-releases/12.2.1.1-x11.csv",
       "decision": "Enable upstream XShm for software-rendered weighing on cb-next. The weight readout used less total CPU and the application runs once per terminal power cycle."
+    },
+    "x11PartialPresentation": {
+      "baselineVersion": "12.2.1.1",
+      "measuredCommit": "f742881dff40a894a6d4652e6a348a502b7c8faf",
+      "qualifiedSourceTree": "ead8b1e77e56cbf03f2b55271edbf3dc58804190",
+      "timedRuns": 10,
+      "matchingWindowCaptures": 8,
+      "weightSystemCpuPercentFullFrame": 17.59,
+      "weightSystemCpuPercentPartial": 11.01,
+      "report": "docs/bilanciai-releases/12.2.1-xshm-dirty-rect.md",
+      "measurementFile": "docs/bilanciai-releases/12.2.1-xshm-dirty-rect.csv"
     },
     "consumerAcceptance": "pending"
   }

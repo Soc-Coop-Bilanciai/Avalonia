@@ -15,10 +15,11 @@ The branch `bilanciai/12.2.1` starts at official tag `12.2.1` (`f82550b9cd828c89
 | BIL-AVA-009 | Set the arranged constraint before remeasuring embedded controls. A change to a child's desired size invalidates the formatted lines even with the same outer constraint. Reuse the layout when the constraints, alignment and inline sizes permit it. Upstream still applies inline styles during measure. [Upstream measurement change](https://github.com/AvaloniaUI/Avalonia/pull/22960) |
 | BIL-AVA-010 | Carry carousel container ownership, reinsertion and cancellation of stale transitions and gestures. |
 | BIL-AVA-011 | Keep the private SHM backend retired. Avalonia ships its own opt-in implementation. [X11 qualification](BILANCIAI_QUALIFICATION.md#x11-shared-memory) |
+| BIL-AVA-012 | Extend upstream software XShm with the existing partial-presentation option. The compositor repairs each pooled image by its age. X11 submits the current frame's clipped rectangles and requests one completion per image. [Porting contract](BILANCIAI_SOFTWARE_PORT.md#porting-partial-xshm-presentation) |
 
 ## Cherry-pick order
 
-| Change | 12.2.0 source | 12.2.1 port |
+| Change | Source | 12.2.1 port |
 | --- | --- | --- |
 | TextBlock layout reuse and embedded controls | `ed829660a` | `6fb2fb958` |
 | Stroke cache and path lifetime | `26c527653` | `7f9fcb3d9` |
@@ -27,7 +28,9 @@ The branch `bilanciai/12.2.1` starts at official tag `12.2.1` (`f82550b9cd828c89
 | Carousel ownership and cancellation | `b56b72cc5` | `0d4b0769c` |
 | Geometry measurements after an edit | `b41d0a2ff` | `5346ed2d7` |
 | Closed-hole strokes and framebuffer recovery | `52e5b19c5` | `eb593e254` |
+| Partial XShm presentation and Skia lock regressions | cb-next trial `f742881df` | `ae7009439` |
 | Desktop packaging | `c3c719c67` | `3bd04145d` |
 | Designer cleanup and NUKE schema | `036ab8b23` | `fccd4d9ff` |
+| Verify qualified X11 sources during packaging | Added in 12.2.1.2 | `56d2177d1` |
 
 The stroke fast path accepts known CPU surfaces, a finite native width above one pixel, undashed strokes and a unit linear transform with identity perspective. Translation is supported. A fresh process with `AVALONIA_STROKE_CACHE=0` disables the optimization. Full commit IDs and dependencies are in the [source manifest](../build/Bilanciai/software.json). See the [next-port procedure](BILANCIAI_SOFTWARE_PORT.md).

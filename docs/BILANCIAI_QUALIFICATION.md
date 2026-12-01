@@ -1,5 +1,13 @@
 # Bilanciai 12.2.1 qualification
 
+## 12.2.1.2 partial XShm presentation
+
+The integrated commit `ae7009439` has the same Git tree as the measured commit `f742881df`. On cb-next, a changing weight readout used **11.01%** of total four-core CPU with partial XShm presentation, down from **17.59%** with full-frame XShm. The median throughput was 23.74 and 23.76 FPS respectively. All eight fixed-phase full-window captures matched. The full-screen animated control used about 36% CPU in both modes. These trials used a private Xwayland display on the board. Physical-panel latency and a full production shift remain unmeasured. [Configuration, procedure and results](bilanciai-releases/12.2.1-xshm-dirty-rect.md) · [Individual trials](bilanciai-releases/12.2.1-xshm-dirty-rect.csv)
+
+The integrated source passed the Skia suite (891 passed, 11 skipped), the affected Controls tests (154 passed) and the compositor damage-history tests (7 passed) on Windows x64, net10.0. A replay of the eight runtime/test commits and three packaging commits from the official 12.2.1 tag reproduced the integrated runtime, tests and packaging code. [Replay instructions](BILANCIAI_SOFTWARE_PORT.md)
+
+## 12.2.1.1 full-frame XShm baseline
+
 Release **12.2.1.1** was built from `72769e4432abfd5459ddfd6d069d3d6d59917f75` on 2026-12-01. The runtime and regression series ends at `eb593e254`. Both submodules match the official 12.2.1 gitlinks. [Patch register](BILANCIAI_PATCHES.md) · [Package inventory](bilanciai-releases/12.2.1.1.json)
 
 | Release check | Result |
@@ -13,7 +21,7 @@ Release **12.2.1.1** was built from `72769e4432abfd5459ddfd6d069d3d6d59917f75` o
 
 NextFramework selects software rendering on ARM64 and sets `UseRetainedFramebuffer = true`. With the upstream opt-in set to true, a 32-bit TrueColor window on an X server advertising MIT-SHM takes the shared-memory surface ahead of the serial framebuffer. EGL and GLX keep priority when enabled. If the visual or extension check fails, the serial framebuffer still honors the retained setting. An allocation or attachment failure after selection has no automatic switch back to that surface. [12.2 release notes](https://avaloniaui.net/blog/release-12-2) · [Surface selection](../src/Avalonia.X11/X11Window.cs) · [SHM image allocation](../src/Avalonia.X11/XShm/X11ShmImage.cs)
 
-Skia still draws to a CPU surface in premultiplied BGRA8888. It recreates the drawing surface when the framebuffer address changes. The stroke cache belongs to the geometry, and the fork's lock cleanup applies to either framebuffer. On SHM, disposing a lock submits its buffer, so a failed drawing-context creation can also submit an unfinished frame. The target reports no retained content. The compositor therefore normally keeps an intermediate layer and blits it to the output, while SHM avoids sending the image bytes through the X socket and allows up to two submissions in flight. [Skia framebuffer](../src/Skia/Avalonia.Skia/FramebufferRenderTarget.cs) · [SHM target](../src/Avalonia.X11/XShm/X11ShmFramebufferRenderTarget.cs) · [Compositor](../src/Avalonia.Base/Rendering/Composition/Server/ServerCompositionTarget.cs)
+In 12.2.1.1 Skia draws to a CPU surface in premultiplied BGRA8888. It recreates the drawing surface when the framebuffer address changes. The stroke cache belongs to the geometry, and the fork's lock cleanup applies to either framebuffer. On full-frame SHM, disposing a lock submits its buffer, so a failed drawing-context creation can also submit an unfinished frame. The target reports no retained content. The compositor therefore normally keeps an intermediate layer and blits it to the output, while SHM avoids sending the image bytes through the X socket and allows up to two submissions in flight. [Full-frame Skia framebuffer](https://github.com/Soc-Coop-Bilanciai/Avalonia/blob/bilanciai/12.2.1.1/src/Skia/Avalonia.Skia/FramebufferRenderTarget.cs) · [Full-frame SHM target](https://github.com/Soc-Coop-Bilanciai/Avalonia/blob/bilanciai/12.2.1.1/src/Avalonia.X11/XShm/X11ShmFramebufferRenderTarget.cs)
 
 ### Device and workload
 
@@ -43,5 +51,3 @@ The standard weighing application starts once per terminal power cycle and runs 
 The upstream target defers disposal of in-flight buffers until a completion event is drained. Draining normally happens on the next framebuffer lock, which may never occur after the last window closes. The image marks its segment for removal during disposal. This is consistent with the residual segments observed at exit. [SHM target disposal](../src/Avalonia.X11/XShm/X11ShmFramebufferRenderTarget.cs) · [SHM image disposal](../src/Avalonia.X11/XShm/X11ShmImage.cs)
 
 The ten-second trials do not establish memory behavior over a full power cycle. Physical-panel timing and end-to-end acceptance in the complete NextFramework and ScreenKeyboard applications remain open. The 12.2.0 and 12.1.5 qualification records apply to their original builds.
-
-The experimental branch also measures partial XShm presentation against the published full-frame XShm backend after a 60-second warm-up. [Dirty rectangles on cb-next](bilanciai-releases/12.2.1-xshm-dirty-rect.md)

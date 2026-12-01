@@ -1,16 +1,16 @@
 # Port the Bilanciai series to the next stable
 
-Use the branch for the last supported upstream release and its patch register. The instructions below replay the current `bilanciai/12.2.1` series. [Patch decisions](BILANCIAI_PATCHES.md)
+Start with the patch register and series from the last published revision. For 12.2.1.2 the source is the tag `bilanciai/12.2.1.2`. [Patch decisions](BILANCIAI_PATCHES.md)
 
 1. Fetch the official stable tag, record its exact commit, and create `bilanciai/<tag>` from it. Initialize the pinned submodules. Compare the new geometry, drawing, framebuffer and control implementations with each registered patch.
 2. Replay the runtime and regression series in order with cherry-pick provenance. For an upstream equivalent, keep the applicable regression through the current API and record the upstream change. Preserve stable `Bilanciai-Patch` trailers and retired IDs.
-3. Replay the two desktop packaging commits separately. Review desktop project selection, the final package list, native input, designer build and generated NUKE parameter schema against the new upstream release.
-4. Update both manifests and the English guides for the new branch. The official README comes from the new tag. Historical release tags, manifests and measurements identify their original bytes.
+3. Record the last ported runtime/test commit. Replay the three desktop packaging commits. Review desktop project selection, native input, designer build, generated NUKE parameter schema and the runtime paths checked by `Pack.ps1` if upstream moved a file.
+4. Bring forward `build/Bilanciai/software.json`, the four `docs/BILANCIAI_*.md` guides and their linked release records from the previous release branch. These records are maintained separately from the source and test commits. In `software.json`, replace each replayed commit and prerequisite with its new SHA, retain its source SHA and update each patch decision. In `distribution.json`, set the official tag and commit, the last qualified runtime/test commit, and the fork revision (1 for a new upstream version). Keep previous release inventories and measurements intact.
 
 Read the series directly from the source branch, including when the target branch is already checked out.
 
 ```powershell
-$series = git show bilanciai/12.2.1:build/Bilanciai/software.json | Out-String | ConvertFrom-Json
+$series = git show bilanciai/12.2.1.2:build/Bilanciai/software.json | Out-String | ConvertFrom-Json
 $runtime = @($series.series.commit)
 git cherry-pick -x @runtime
 ```
@@ -24,6 +24,16 @@ git cherry-pick -x @packaging
 
 Use `git range-diff` on both series. The stroke cache and native-path lifetime guard belong together. The final two closed-hole cases and the framebuffer recovery test depend on their runtime fixes. Preserve upstream inline styling and embedded-control measurement when adapting the TextBlock layout reuse patch.
 
+## Porting partial XShm presentation
+
+Start with `git show ae7009439` (BIL-AVA-012). Check whether the new upstream software XShm implementation already provides these behaviors. Carry the remaining changes and regression coverage. BIL-AVA-011 was the older private transport.
+
+1. In `X11Window`, pass `UsePartialPresentation` to the eligible `UseXShmFramebuffer` surface. Forward the opt-in from `IFramebufferRenderTarget` through Skia's `FramebufferRenderTarget` and `DrawingContextImpl` to the lock's `IPartialPresentationFeature`. Other framebuffer targets default to false. A pixel-format conversion shim reports an untracked buffer so the compositor performs a full repair.
+2. Use the pooled `X11ShmImage` as the stable buffer identity. The existing `PartialPresentationDirtyRectHistory` supplies two lists. Repair the acquired image with `bufferDirtyRects`, including updates missed while it was in flight. A new image gets a full repair. Submit only `frameDirtyRects` to the window. An intermediate compositor layer uses the same repair regions when copying to the output.
+3. In `X11ShmFramebufferRenderTarget`, clip each presentation rectangle to the image. In `X11ShmImage.Put`, use the same source and destination pixel coordinates and request an MIT-SHM completion only for the last rectangle. Keep the image in flight until that event. Initial presentation and resize cover the full output. Empty damage recycles the image immediately. An abandoned frame discards its image. If a later put fails after earlier requests were queued, synchronize before freeing the image and invalidate the target.
+
+On cb-next, compare full-frame and partial XShm on the same board with software rendering, a static dashboard and a changing weight. Warm up each process for 60 s and sample for 25 s at 24 Hz, alternating order across three pairs. Include full-window animation as a control. Compare whole-window pixels at fixed weights and after disjoint updates, movement, exposure and resize. Exercise two in-flight images, clipping, empty and cancelled frames. [Device setup, measurements and pixel checks](bilanciai-releases/12.2.1-xshm-dirty-rect.md)
+
 ## Verify the port
 
 Use the SDK selected by `global.json`. These commands run the Skia suite and the affected control classes on the current target framework.
@@ -31,6 +41,7 @@ Use the SDK selected by `global.json`. These commands run the Skia suite and the
 ```powershell
 Remove-Item Env:AVALONIA_STROKE_CACHE -ErrorAction SilentlyContinue
 dotnet run -c Release --project tests/Avalonia.Skia.UnitTests -p:AvsSkipBuildingLegacyTargetFrameworks=True
+dotnet run -c Release --project tests/Avalonia.Base.UnitTests -p:AvsSkipBuildingLegacyTargetFrameworks=True -- --filter-class 'Avalonia.Base.UnitTests.Composition.PartialPresentationDirtyRectHistoryTests'
 dotnet run -c Release --project tests/Avalonia.Controls.UnitTests -p:AvsSkipBuildingLegacyTargetFrameworks=True -- --filter-class 'Avalonia.Controls.UnitTests.TextBlockTests*' 'Avalonia.Controls.UnitTests.CarouselTests*' 'Avalonia.Controls.UnitTests.VirtualizingCarouselPanelTests*'
 ```
 
