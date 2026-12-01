@@ -1,6 +1,6 @@
 # Bilanciai desktop distribution for Avalonia 12.2.1
 
-The local candidate **12.2.1.1** contains 23 desktop NuGets built from `72769e4432abfd5459ddfd6d069d3d6d59917f75`. The official build pipeline generated the reference assemblies and symbols. The package inventory records the package SHA-256 values, source commit, patch IDs and pinned inputs. [Candidate inventory](bilanciai-releases/12.2.1.1.json) · [Qualification](BILANCIAI_QUALIFICATION.md)
+The 23 desktop NuGets for **12.2.1.1** were published to the Bilanciai feed on **2026-12-01**. The tag `bilanciai/12.2.1.1` identifies the packaged commit `72769e4432abfd5459ddfd6d069d3d6d59917f75`. A restore from the corporate feed into an empty package cache, with the HTTP cache disabled, matched all 23 archived SHA-256 values. The symbol packages remain available locally. [NuGet feed](https://artifacts.coopbilanciai.it/nuget/v3/index.json) · [Package inventory](bilanciai-releases/12.2.1.1.json) · [Qualification](BILANCIAI_QUALIFICATION.md)
 
 ## Build the desktop packages
 
@@ -16,11 +16,11 @@ The driver uses the official Avalonia.Native **12.2.1** macOS dylib, checks its 
 
 ## Consumer versions
 
-Point a local restore at the candidate packages. Use the same properties for restore, build, test and publish.
+Restore the published packages from the corporate feed. Use the same properties for restore, build, test and publish.
 
 | Consumer | Properties |
 | --- | --- |
 | NextFramework | `-p:AvaloniaUpstreamVersion=12.2.1 -p:AvaloniaForkRevision=1` |
 | ScreenKeyboard | `-p:AvaloniaPackageVersion=12.2.1.1` |
 
-The most recent published cohort used as the porting baseline is **12.2.0.1**. Its original inventory and the earlier 12.1.5.2 inventory remain available. [12.2.0.1 archive](bilanciai-releases/12.2.0.1.json) · [12.1.5.2 archive](bilanciai-releases/12.1.5.2.json)
+The porting baseline was **12.2.0.1**. Its original inventory and the earlier 12.1.5.2 inventory remain available. [12.2.0.1 archive](bilanciai-releases/12.2.0.1.json) · [12.1.5.2 archive](bilanciai-releases/12.1.5.2.json)

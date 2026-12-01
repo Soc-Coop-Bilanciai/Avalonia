@@ -1,6 +1,6 @@
 # Bilanciai 12.2.1 qualification
 
-The local candidate **12.2.1.1** was built from `72769e4432abfd5459ddfd6d069d3d6d59917f75` on 2026-12-01. The runtime and regression series ends at `eb593e254`. Both submodules match the official 12.2.1 gitlinks. [Patch register](BILANCIAI_PATCHES.md) · [Package inventory](bilanciai-releases/12.2.1.1.json)
+Release **12.2.1.1** was built from `72769e4432abfd5459ddfd6d069d3d6d59917f75` on 2026-12-01. The runtime and regression series ends at `eb593e254`. Both submodules match the official 12.2.1 gitlinks. [Patch register](BILANCIAI_PATCHES.md) · [Package inventory](bilanciai-releases/12.2.1.1.json)
 
 | Release check | Result |
 | --- | --- |
