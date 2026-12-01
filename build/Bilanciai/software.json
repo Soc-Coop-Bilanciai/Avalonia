@@ -17,7 +17,7 @@
     "HarfBuzzSharp": "8.3.1.3"
   },
   "runtimePolicy": {
-    "framebuffer": "Application-selected. Retained XPutImage is the NextFramework ARM64 baseline. The upstream MIT-SHM option selects a non-retained software target on eligible X11 windows.",
+    "framebuffer": "Application-selected. For ARM64 X11 software weighing terminals, enable UseXShmFramebuffer and keep UseRetainedFramebuffer enabled for the serial fallback on ineligible windows.",
     "frameRate": "upstream or application-owned",
     "globalArmProfile": false,
     "productionRasterProfiler": false,
@@ -171,7 +171,7 @@
     {
       "id": "BIL-AVA-011",
       "status": "retire",
-      "note": "Keep the private SHM implementation retired. Use the independent upstream X11PlatformOptions.UseXShmFramebuffer opt-in for evaluation."
+      "note": "Keep the private SHM implementation retired. Avalonia provides the upstream X11PlatformOptions.UseXShmFramebuffer option."
     }
   ],
   "qualification": {
@@ -203,7 +203,7 @@
       "bytesPerSegment": 2457600,
       "unusedSegmentsAfterOfficialShmExit": 1,
       "measurementFile": "docs/bilanciai-releases/12.2.1.1-x11.csv",
-      "decision": "Keep the retained framebuffer on cb-next."
+      "decision": "Enable upstream XShm for software-rendered weighing on cb-next. The weight readout used less total CPU and the application runs once per terminal power cycle."
     },
     "consumerAcceptance": "pending"
   }

@@ -25,19 +25,21 @@ The frame interval runs between successive Skia draw callbacks and includes the 
 
 ### Results
 
-The table gives the median of three runs per mode. Xwayland CPU is measured as a percentage of one core. All 12 timed trials used Skia CPU raster and completed without application errors. [Per-run measurements](bilanciai-releases/12.2.1.1-x11.csv)
+The table gives the median of three runs per mode. System CPU is the percentage of total capacity across all four cores. Xwayland CPU is the percentage of one core. All 12 timed trials used Skia CPU raster and completed without application errors. [Per-run measurements](bilanciai-releases/12.2.1.1-x11.csv)
 
-| Scene | Transport | FPS | Frame interval p95 (ms) | App CPU (ms/frame) | Xwayland CPU | App RSS (MiB) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Animated dashboard | Retained | 7.99 | 141.7 | 274.8 | 7.2% | 117.8 |
-| Animated dashboard | XShm | 8.09 | 137.7 | 278.8 | 3.6% | 121.8 |
-| Weight readout | Retained | 23.76 | 55.0 | 55.8 | 21.3% | 108.3 |
-| Weight readout | XShm | 23.71 | 54.4 | 58.8 | 10.0% | 118.3 |
+| Scene | Transport | System CPU | Xwayland CPU | FPS | Frame interval p95 (ms) | App CPU (ms/frame) | App RSS (MiB) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Weight readout | Retained | 46.75% | 21.3% | 23.76 | 55.0 | 55.8 | 108.3 |
+| Weight readout | XShm | 45.28% | 10.0% | 23.71 | 54.4 | 58.8 | 118.3 |
+| Animated dashboard | Retained | 64.54% | 7.2% | 7.99 | 141.7 | 274.8 | 117.8 |
+| Animated dashboard | XShm | 65.42% | 3.6% | 8.09 | 137.7 | 278.8 | 121.8 |
 
 Both transports produced identical pixels in the two fixed-phase scenes, including the final X window at depth 32. The SHA-256 values of its pixels were `6F878A15BF509C5EC2EDF1E022BFDE31519BB5393B8764FD8EE6011FB409C562` for the dashboard and `A7AAA4BEE70F279785F0A78FF6E7844CC2561AE25D0D3F32AAF09B4AEAC0FFC0` for the readout. A separate dashboard capture with official 12.2.1 packages also matched the fork's Skia PNG byte for byte.
 
-**Keep the retained framebuffer on cb-next.** XShm roughly halved Xwayland CPU, with little change in frame rate and higher application RSS. After normal process exit, all eight fork SHM runs (including captures) left one or two unattached System V segments of 2,457,600 bytes each. All eight retained runs left zero. A normal exit with the official 12.2.1 packages also left one segment. The runner removed the unused segments owned by each trial process.
+**Enable `UseXShmFramebuffer = true` for ARM64 weighing terminals using the X11 software renderer.** Keep `UseRetainedFramebuffer = true` for windows that fall back to the serial framebuffer during surface selection. On cb-next, XShm used less total CPU in all three paired weight-readout trials. The median fell by 1.48 percentage points at about 24 FPS, with approximately 10 MiB more application RSS. The full-dashboard animation showed a 0.88-point increase in median system CPU even though Xwayland itself used less CPU in both scenes.
 
-The upstream target defers disposal of in-flight buffers until a completion event is drained. Draining normally happens on the next framebuffer lock, which may never occur after the last window closes. The image marks its segment for removal during disposal. This matches the observed lifetime issue and makes shutdown cleanup a condition for enabling the option on deployed terminals. [SHM target disposal](../src/Avalonia.X11/XShm/X11ShmFramebufferRenderTarget.cs) · [SHM image disposal](../src/Avalonia.X11/XShm/X11ShmImage.cs)
+The standard weighing application starts once per terminal power cycle and runs until shutdown. After normal process exit, all eight fork SHM runs (including captures) left one or two unattached System V segments of 2,457,600 bytes each. All eight retained runs left zero. A normal exit with the official 12.2.1 packages also left one segment. The runner removed the unused segments owned by each trial process. Repeated application restarts within the same boot could accumulate these segments. A terminal reboot clears them. [Linux IPC namespace lifetime](https://man7.org/linux/man-pages/man7/ipc_namespaces.7.html)
 
-Physical-panel timing and end-to-end acceptance in the complete NextFramework and ScreenKeyboard applications remain open. The 12.2.0 and 12.1.5 qualification records apply to their original builds.
+The upstream target defers disposal of in-flight buffers until a completion event is drained. Draining normally happens on the next framebuffer lock, which may never occur after the last window closes. The image marks its segment for removal during disposal. This is consistent with the residual segments observed at exit. [SHM target disposal](../src/Avalonia.X11/XShm/X11ShmFramebufferRenderTarget.cs) · [SHM image disposal](../src/Avalonia.X11/XShm/X11ShmImage.cs)
+
+The ten-second trials do not establish memory behavior over a full power cycle. Physical-panel timing and end-to-end acceptance in the complete NextFramework and ScreenKeyboard applications remain open. The 12.2.0 and 12.1.5 qualification records apply to their original builds.
