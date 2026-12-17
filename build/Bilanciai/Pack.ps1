@@ -23,6 +23,7 @@ try {
         'src/Avalonia.Base/Platform/Surfaces/IFramebufferPlatformSurface.cs',
         'src/Avalonia.X11/X11Window.cs', 'src/Avalonia.X11/X11Platform.cs', 'src/Avalonia.X11/XShm',
         'src/Skia/Avalonia.Skia/DrawingContextImpl.cs', 'src/Skia/Avalonia.Skia/FramebufferRenderTarget.cs',
+        'src/Skia/Avalonia.Skia/SurfaceRenderTarget.cs', 'src/Skia/Avalonia.Skia/SoftwareRasterCache.cs',
         'src/Skia/Avalonia.Skia/GeometryImpl.cs', 'Directory.Packages.props',
         'src/Skia/Avalonia.Skia/Avalonia.Skia.csproj', 'src/HarfBuzz/Avalonia.HarfBuzz/Avalonia.HarfBuzz.csproj')
     git diff --quiet $distribution.qualifiedCommit HEAD -- @runtimePaths
