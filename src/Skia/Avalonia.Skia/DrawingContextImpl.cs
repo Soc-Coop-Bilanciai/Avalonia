@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Threading;
 using Avalonia.Media;
 using Avalonia.Platform;
@@ -43,6 +42,8 @@ namespace Avalonia.Skia
         private static SKShader? s_acrylicNoiseShader;
         private readonly ISkiaGpuRenderSession? _session;
         internal IPartialPresentationFeature? FramebufferPartialPresentation { get; init; }
+
+        internal SoftwareRasterCache? RasterCache { get; init; }
 
         private bool _leased;
         private bool _useOpacitySaveLayer;
@@ -455,36 +456,53 @@ namespace Avalonia.Skia
                     using (var shadow = BoxShadowFilter.Create(_boxShadowPaint, boxShadow, _currentOpacity))
                     {
                         var spread = (float)boxShadow.Spread;
-                        if (boxShadow.IsInset)
-                            spread = -spread;
-
+                        var shadowRect = rc;
+                        SKRoundRect? roundedShadow = null;
                         Canvas.Save();
                         if (isRounded)
                         {
-                            var shadowRect = SKRoundRectCache.Shared.GetAndSetRadii(skRoundRect!.Rect, skRoundRect.Radii);
+                            roundedShadow = SKRoundRectCache.Shared.GetAndSetRadii(skRoundRect!.Rect, skRoundRect.Radii);
                             if (spread != 0)
-                                shadowRect.Inflate(spread, spread);
-                            Canvas.ClipRoundRect(skRoundRect,
-                                shadow.ClipOperation, true);
-                            
-                            var oldTransform = Transform;
-                            Transform = oldTransform * Matrix.CreateTranslation(boxShadow.OffsetX, boxShadow.OffsetY);
-                            Canvas.DrawRoundRect(shadowRect, shadow.Paint);
-                            Transform = oldTransform;
-                            SKRoundRectCache.Shared.Return(shadowRect);
+                            {
+                                roundedShadow.Inflate(spread, spread);
+                            }
+
+                            Canvas.ClipRoundRect(skRoundRect, shadow.ClipOperation, true);
                         }
                         else
                         {
-                            var shadowRect = rc;
                             if (spread != 0)
+                            {
                                 shadowRect.Inflate(spread, spread);
+                            }
+
                             Canvas.ClipRect(rc, shadow.ClipOperation);
-                            var oldTransform = Transform;
-                            Transform = oldTransform * Matrix.CreateTranslation(boxShadow.OffsetX, boxShadow.OffsetY);
-                            Canvas.DrawRect(shadowRect, shadow.Paint);
-                            Transform = oldTransform;
                         }
 
+                        var oldTransform = Transform;
+                        Transform = oldTransform * Matrix.CreateTranslation(boxShadow.OffsetX, boxShadow.OffsetY);
+                        var cached = RasterCache != null && boxShadow.Blur is > 0 and <= 72 && spread == 0
+                            && rect.IsUniform && RasterCache.TryDrawShadow(Canvas, rc, roundedShadow,
+                                rect.RadiiTopLeft.ToSKPoint(), SkBlurRadiusToSigma(boxShadow.Blur), shadow.Paint);
+
+                        if (!cached)
+                        {
+                            if (roundedShadow != null)
+                            {
+                                Canvas.DrawRoundRect(roundedShadow, shadow.Paint);
+                            }
+                            else
+                            {
+                                Canvas.DrawRect(shadowRect, shadow.Paint);
+                            }
+                        }
+
+                        if (roundedShadow != null)
+                        {
+                            SKRoundRectCache.Shared.Return(roundedShadow);
+                        }
+
+                        Transform = oldTransform;
                         RestoreCanvas();
                     }
                 }
@@ -498,7 +516,8 @@ namespace Avalonia.Skia
                     {
                         Canvas.DrawRoundRect(skRoundRect, fill.Paint);
                     }
-                    else
+                    else if (RasterCache == null || _intermediateLayerDepth != 0 || brush is not ILinearGradientBrush linear
+                        || !RasterCache.TryDrawGradient(Canvas, rect.Rect, linear, fill.Paint))
                     {
                         Canvas.DrawRect(rc, fill.Paint);
                     }
@@ -969,8 +988,15 @@ namespace Avalonia.Skia
         private static void ConfigureGradientBrush(ref PaintWrapper paintWrapper, Rect targetRect, IGradientBrush gradientBrush)
         {
             var tileMode = gradientBrush.SpreadMethod.ToSKShaderTileMode();
-            var stopColors = gradientBrush.GradientStops.Select(s => s.Color.ToSKColor()).ToArray();
-            var stopOffsets = gradientBrush.GradientStops.Select(s => (float)s.Offset).ToArray();
+            var stops = gradientBrush.GradientStops;
+            var stopColors = new SKColor[stops.Count];
+            var stopOffsets = new float[stops.Count];
+            for (var i = 0; i < stops.Count; i++)
+            {
+                var stop = stops[i];
+                stopColors[i] = stop.Color.ToSKColor();
+                stopOffsets[i] = (float)stop.Offset;
+            }
 
             switch (gradientBrush)
             {

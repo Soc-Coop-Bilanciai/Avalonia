@@ -20,6 +20,7 @@ namespace Avalonia.Skia
         private IDisposable? _preFramebufferCopyHandler;
         private IFramebufferRenderTarget? _renderTarget;
         private bool _hadConversionShim;
+        private readonly SoftwareRasterCache _rasterCache = new();
 
         /// <summary>
         /// Create new framebuffer render target using a target surface.
@@ -37,6 +38,7 @@ namespace Avalonia.Skia
         {
             _renderTarget?.Dispose();
             _renderTarget = null;
+            _rasterCache.Dispose();
             FreeSurface();
         }
 
@@ -99,7 +101,9 @@ namespace Avalonia.Skia
 
                 return new DrawingContextImpl(createInfo, _preFramebufferCopyHandler, canvas, framebuffer)
                 {
-                    FramebufferPartialPresentation = partialPresentation
+                    FramebufferPartialPresentation = partialPresentation,
+                    RasterCache = framebufferImageInfo.ColorType == SKColorType.Bgra8888
+                        && framebufferImageInfo.AlphaType == SKAlphaType.Premul ? _rasterCache : null
                 };
             }
             catch
