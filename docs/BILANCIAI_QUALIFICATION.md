@@ -1,5 +1,11 @@
 # Bilanciai 12.2.1 qualification
 
+## 12.2.1.3 software raster cache
+
+The [cb-next raster trials](bilanciai-releases/12.2.1-software-raster.md) compare repeated shadows and gradients against the 12.2.1.2 baseline. The [NextFramework dashboard on X11](bilanciai-releases/12.2.1-software-raster.md#nextframework-on-x11) improved from 10.46 to 15.41 FPS. The weight readout held 23.7 FPS with 35% fewer managed bytes allocated per frame. All eight captures matched at both Skia and X11 level.
+
+The renderer at `d35281dea` passed the Skia suite (893 passed, 11 skipped), the affected Controls tests (154 passed) and compositor damage history (7 passed) on Windows x64, .NET 10.0.16. The managed and native SkiaSharp packages remain at 3.119.4.
+
 ## 12.2.1.2 partial XShm presentation
 
 The integrated commit `ae7009439` has the same Git tree as the measured commit `f742881df`. On cb-next, a changing weight readout used **11.01%** of total four-core CPU with partial XShm presentation, down from **17.59%** with full-frame XShm. The median throughput was 23.74 and 23.76 FPS respectively. All eight fixed-phase full-window captures matched. The full-screen animated control used about 36% CPU in both modes. These trials used a private Xwayland display on the board. Physical-panel latency and a full production shift remain unmeasured. [Configuration, procedure and results](bilanciai-releases/12.2.1-xshm-dirty-rect.md) · [Individual trials](bilanciai-releases/12.2.1-xshm-dirty-rect.csv)

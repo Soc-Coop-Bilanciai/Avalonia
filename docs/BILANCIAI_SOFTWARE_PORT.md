@@ -34,6 +34,10 @@ Start with `git show ae7009439` (BIL-AVA-012). Check whether the new upstream so
 
 On cb-next, compare full-frame and partial XShm on the same board with software rendering, a static dashboard and a changing weight. Warm up each process for 60 s and sample for 25 s at 24 Hz, alternating order across three pairs. Include full-window animation as a control. Compare whole-window pixels at fixed weights and after disjoint updates, movement, exposure and resize. Exercise two in-flight images, clipping, empty and cancelled frames. [Device setup, measurements and pixel checks](bilanciai-releases/12.2.1-xshm-dirty-rect.md)
 
+## Porting the raster cache
+
+Replay BIL-AVA-013 after partial XShm presentation. Keep the cache on each eligible software target across drawing contexts and dispose it with the target. Preserve the upstream image-filter comparisons and the clip-sensitive tests. Run the [software raster and NextFramework comparisons](bilanciai-releases/12.2.1-software-raster.md) with the selected SkiaSharp binaries on the same board. In the packaging series include both surface owners and the cache in the qualified paths.
+
 ## Verify the port
 
 Use the SDK selected by `global.json`. These commands run the Skia suite and the affected control classes on the current target framework.

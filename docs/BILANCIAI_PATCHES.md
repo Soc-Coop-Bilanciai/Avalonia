@@ -16,6 +16,7 @@ The branch `bilanciai/12.2.1` starts at official tag `12.2.1` (`f82550b9cd828c89
 | BIL-AVA-010 | Carry carousel container ownership, reinsertion and cancellation of stale transitions and gestures. |
 | BIL-AVA-011 | Keep the private SHM backend retired. Avalonia ships its own opt-in implementation. [X11 qualification](BILANCIAI_QUALIFICATION.md#x11-shared-memory) |
 | BIL-AVA-012 | Extend upstream software XShm with the existing partial-presentation option. The compositor repairs each pooled image by its age. X11 submits the current frame's clipped rectangles and requests one completion per image. [Porting contract](BILANCIAI_SOFTWARE_PORT.md#porting-partial-xshm-presentation) |
+| BIL-AVA-013 | Cache repeated outer shadows and opaque linear backgrounds per software target. Preserve Skia image-filter pixels, the clip and the fallback for changing inputs. Read gradient stops in one pass. [Raster and NextFramework results](bilanciai-releases/12.2.1-software-raster.md) |
 
 ## Cherry-pick order
 
@@ -29,8 +30,10 @@ The branch `bilanciai/12.2.1` starts at official tag `12.2.1` (`f82550b9cd828c89
 | Geometry measurements after an edit | `b41d0a2ff` | `5346ed2d7` |
 | Closed-hole strokes and framebuffer recovery | `52e5b19c5` | `eb593e254` |
 | Partial XShm presentation and Skia lock regressions | cb-next trial `f742881df` | `ae7009439` |
+| Software raster cache, gradient stops, pixel tests and benchmark | Added in 12.2.1.3 | `d35281dea` |
 | Desktop packaging | `c3c719c67` | `3bd04145d` |
 | Designer cleanup and NUKE schema | `036ab8b23` | `fccd4d9ff` |
 | Verify qualified X11 sources during packaging | Added in 12.2.1.2 | `56d2177d1` |
+| Verify raster cache and surface sources during packaging | Added in 12.2.1.3 | `b22fcee30` |
 
 The stroke fast path accepts known CPU surfaces, a finite native width above one pixel, undashed strokes and a unit linear transform with identity perspective. Translation is supported. A fresh process with `AVALONIA_STROKE_CACHE=0` disables the optimization. Full commit IDs and dependencies are in the [source manifest](../build/Bilanciai/software.json). See the [next-port procedure](BILANCIAI_SOFTWARE_PORT.md).

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "state": "published",
+  "state": "prepared",
   "upstream": {
     "tag": "12.2.1",
     "commit": "f82550b9cd828c89a362de308cf57e433b6f147f"
@@ -10,8 +10,8 @@
     "branch": "bilanciai/12.2.0",
     "commit": "e30961005f744c4091d80ceeb536aeacf3e98d92"
   },
-  "functionalSourceCommit": "ae70094396abedc8d3179f69ee2671b202cb027d",
-  "sourceHeadIncludingAdditionalTests": "ae70094396abedc8d3179f69ee2671b202cb027d",
+  "functionalSourceCommit": "d35281dea4eb316f47ff147c9940f7288fb27574",
+  "sourceHeadIncludingAdditionalTests": "d35281dea4eb316f47ff147c9940f7288fb27574",
   "dependencyBaseline": {
     "SkiaSharp": "3.119.4",
     "HarfBuzzSharp": "8.3.1.3"
@@ -104,6 +104,12 @@
       "patchIds": ["BIL-AVA-012"],
       "role": "Partial presentation in the upstream XShm software framebuffer and Skia lock regressions",
       "requiresEarlierSeriesCommits": ["ca1970a63acb274f6a467846563aad30ca8ca218"]
+    },
+    {
+      "commit": "d35281dea4eb316f47ff147c9940f7288fb27574",
+      "patchIds": ["BIL-AVA-013"],
+      "role": "Per-target software shadow and gradient cache, single-pass gradient stops, pixel tests and benchmark",
+      "requiresEarlierSeriesCommits": ["ae70094396abedc8d3179f69ee2671b202cb027d"]
     }
   ],
   "packagingSeries": [
@@ -127,6 +133,11 @@
       "commit": "56d2177d1c51b2ebd014fc5c722777f485c4e9ee",
       "patchIds": ["BIL-AVA-006"],
       "role": "Verify qualified X11 framebuffer sources when packing"
+    },
+    {
+      "commit": "b22fcee307fb0e89a6599bbb96177a325db42922",
+      "patchIds": ["BIL-AVA-006"],
+      "role": "Verify qualified software raster cache and surface owner when packing"
     }
   ],
   "patches": [
@@ -189,14 +200,19 @@
       "id": "BIL-AVA-012",
       "status": "carry",
       "note": "Pass compositor damage through Skia to upstream XShm. Repair the acquired image by its history and present only current window damage with one completion per submitted image."
+    },
+    {
+      "id": "BIL-AVA-013",
+      "status": "carry",
+      "note": "Reuse repeated outer shadows and opaque linear backgrounds on BGRA8888 premultiplied software targets. Keep the Skia image blur and include the clip in the cache key. Read gradient stops in one pass."
     }
   ],
   "qualification": {
     "host": "Windows x64",
-    "sdk": "11.0.100",
-    "testRuntime": ".NET 10.0.15",
+    "sdk": "11.0.101",
+    "testRuntime": ".NET 10.0.16",
     "skia": {
-      "passed": 891,
+      "passed": 893,
       "skipped": 11,
       "failed": 0
     },
@@ -209,12 +225,7 @@
       "failed": 0
     },
     "desktop": {
-      "packageVersion": "12.2.1.2",
-      "packagedCommit": "227f4275145a69cfbe57976dca50d27a9c866e5f",
-      "packageCount": 23,
-      "strictApiAndAssemblyIdentityComparisons": 91,
-      "verifiedFeedPackageHashes": 23,
-      "consumerSmoke": "A net10.0 Avalonia.Desktop consumer compiled the terminal X11 options and resolved all ten fork packages from the corporate feed at 12.2.1.2."
+      "packageVersion": "12.2.1.3"
     },
     "targetHardware": "cb-next i.MX8M Mini, four ARM64 cores, isolated Xwayland 23.2.5. Physical-panel timing pending.",
     "x11SharedMemory": {
@@ -239,6 +250,19 @@
       "weightSystemCpuPercentPartial": 11.01,
       "report": "docs/bilanciai-releases/12.2.1-xshm-dirty-rect.md",
       "measurementFile": "docs/bilanciai-releases/12.2.1-xshm-dirty-rect.csv"
+    },
+    "softwareRaster": {
+      "baselineVersion": "12.2.1.2",
+      "qualifiedCommit": "d35281dea4eb316f47ff147c9940f7288fb27574",
+      "comparisonDrawsPerArchitecture": 9700,
+      "matchingRasterScenes": 10,
+      "nextFrameworkTimedRuns": 12,
+      "matchingWindowCaptures": 8,
+      "dashboardFpsBefore": 10.46,
+      "dashboardFpsAfter": 15.41,
+      "report": "docs/bilanciai-releases/12.2.1-software-raster.md",
+      "measurementFile": "docs/bilanciai-releases/12.2.1-software-raster.csv",
+      "nextFrameworkMeasurementFile": "docs/bilanciai-releases/12.2.1-nextframework-raster.csv"
     },
     "consumerAcceptance": "pending"
   }
