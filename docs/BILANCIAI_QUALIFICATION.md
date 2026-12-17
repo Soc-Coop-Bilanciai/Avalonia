@@ -6,6 +6,8 @@ The [cb-next raster trials](bilanciai-releases/12.2.1-software-raster.md) compar
 
 The renderer at `d35281dea` passed the Skia suite (893 passed, 11 skipped), the affected Controls tests (154 passed) and compositor damage history (7 passed) on Windows x64, .NET 10.0.16. The managed and native SkiaSharp packages remain at 3.119.4.
 
+The clean build at `c1e2e0d7c` produced 23 packages with SDK 11.0.101. All 91 public implementation and reference assemblies retained their identities and passed strict ApiCompat against official 12.2.1. A fresh restore from the corporate feed matched every package hash. A net10.0 desktop consumer compiled the terminal X11 options and resolved ten fork packages at 12.2.1.3. [Published inventory](bilanciai-releases/12.2.1.3.json)
+
 ## 12.2.1.2 partial XShm presentation
 
 The integrated commit `ae7009439` has the same Git tree as the measured commit `f742881df`. On cb-next, a changing weight readout used **11.01%** of total four-core CPU with partial XShm presentation, down from **17.59%** with full-frame XShm. The median throughput was 23.74 and 23.76 FPS respectively. All eight fixed-phase full-window captures matched. The full-screen animated control used about 36% CPU in both modes. These trials used a private Xwayland display on the board. Physical-panel latency and a full production shift remain unmeasured. [Configuration, procedure and results](bilanciai-releases/12.2.1-xshm-dirty-rect.md) · [Individual trials](bilanciai-releases/12.2.1-xshm-dirty-rect.csv)
