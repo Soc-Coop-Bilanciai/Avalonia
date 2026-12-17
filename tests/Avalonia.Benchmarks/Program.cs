@@ -18,6 +18,12 @@ namespace Avalonia.Benchmarks
     {
         static void Main(string[] args)
         {
+            if (args.Contains("--profile-raster"))
+            {
+                Rendering.SoftwareRaster.Run();
+                return;
+            }
+
             // Profiling harness: bypasses BDN entirely so dotnet-trace's rundown
             // doesn't deadlock against BDN's measurement loop. Run as:
             //   dotnet-trace collect --providers Microsoft-DotNETCore-SampleProfiler

@@ -20,6 +20,7 @@ namespace Avalonia.Skia
         private readonly bool _disableLcdRendering;
         private readonly GRContext? _grContext;
         private readonly ISkiaGpu? _gpu;
+        private readonly SoftwareRasterCache? _rasterCache;
 
         private class SkiaSurfaceWrapper : ISkiaSurface
         {
@@ -54,6 +55,11 @@ namespace Avalonia.Skia
             _disableLcdRendering = createInfo.DisableTextLcdRendering;
             _grContext = createInfo.GrContext;
             _gpu = createInfo.Gpu;
+            if (_gpu == null && _grContext == null
+                && PixelFormatHelper.ResolveColorType(createInfo.Format) == SKColorType.Bgra8888)
+            {
+                _rasterCache = new SoftwareRasterCache();
+            }
 
             ISkiaSurface? surface = null;
 
@@ -102,6 +108,7 @@ namespace Avalonia.Skia
         /// <inheritdoc />
         public void Dispose()
         {
+            _rasterCache?.Dispose();
             _canvas.Dispose();
             _surface.Dispose();
         }
@@ -122,7 +129,10 @@ namespace Avalonia.Skia
                 Gpu = _gpu,
             };
 
-            return new DrawingContextImpl(createInfo, Disposable.Create(() => Version++));
+            return new DrawingContextImpl(createInfo, Disposable.Create(() => Version++))
+            {
+                RasterCache = _rasterCache
+            };
         }
 
         public bool IsCorrupted => _gpu?.IsLost == true;
