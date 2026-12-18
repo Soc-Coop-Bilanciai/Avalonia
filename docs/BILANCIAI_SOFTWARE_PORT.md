@@ -10,7 +10,7 @@ Start with the [patch register](BILANCIAI_PATCHES.md) and the last published rel
 On the new branch, read the series from the packaged source. Resolve each conflict against the actual upstream implementation.
 
 ```powershell
-$sourceTag = 'bilanciai/12.2.2.1'
+$sourceTag = 'bilanciai/12.2.2.2'
 $series = git show "${sourceTag}:build/Bilanciai/software.json" | Out-String | ConvertFrom-Json
 $runtime = @($series.series.commit)
 git cherry-pick -x @runtime
@@ -27,13 +27,19 @@ Use `git range-diff` on both series. The stroke cache and native-path lifetime g
 
 ## Porting partial XShm presentation
 
-Find the BIL-AVA-012 commit in the source manifest. Check whether the new upstream software XShm implementation already provides these behaviors. Carry the remaining changes and regression coverage. BIL-AVA-011 was the older private transport.
+Find both BIL-AVA-012 commits in the source manifest. Check whether the new upstream software XShm implementation already provides these behaviors. Carry the remaining changes and regression coverage. BIL-AVA-011 was the older private transport.
 
 1. In `X11Window`, pass `UsePartialPresentation` to the eligible `UseXShmFramebuffer` surface. Forward the opt-in from `IFramebufferRenderTarget` through Skia's `FramebufferRenderTarget` and `DrawingContextImpl` to the lock's `IPartialPresentationFeature`. Other framebuffer targets default to false. A pixel-format conversion shim reports an untracked buffer so the compositor performs a full repair.
 2. Use the pooled `X11ShmImage` as the stable buffer identity. The existing `PartialPresentationDirtyRectHistory` supplies two lists. Repair the acquired image with `bufferDirtyRects`, including updates missed while it was in flight. A new image gets a full repair. Submit only `frameDirtyRects` to the window. An intermediate compositor layer uses the same repair regions when copying to the output.
 3. In `X11ShmFramebufferRenderTarget`, clip each presentation rectangle to the image. In `X11ShmImage.Put`, use the same source and destination pixel coordinates and request an MIT-SHM completion only for the last rectangle. Keep the image in flight until that event. Initial presentation and resize cover the full output. Empty damage recycles the image immediately. An abandoned frame discards its image. If a later put fails after earlier requests were queued, synchronize before freeing the image and invalidate the target.
 
 On cb-next, compare full-frame and partial XShm on the same board with software rendering, a static dashboard and a changing weight. Warm up each process for 60 s and sample for 25 s at 24 Hz, alternating order across three pairs. Include full-window animation as a control. Compare whole-window pixels at fixed weights and after disjoint updates, movement, exposure and resize. Exercise two in-flight images, clipping, empty and cancelled frames. [Device setup, measurements and pixel checks](bilanciai-releases/12.2.1-xshm-dirty-rect.md)
+
+### XShm lifetime
+
+The server must process the attach before the client marks a segment for removal. Synchronize once on allocation, then request [deletion after the last detach](https://man7.org/linux/man-pages/man2/shmctl.2.html). This also covers exit before the last completion is drained. Leave the in-flight queue and completion handling unchanged.
+
+Run [CheckXShmCleanup.sh](../build/Bilanciai/CheckXShmCleanup.sh) under Linux with a self-terminating client and X server in the same private IPC namespace. Use `sh CheckXShmCleanup.sh dotnet GpuBenchmark.dll --mode=x11-software --variant=partial --fps=24 --warmup=2 --seconds=4` and repeat with `--variant=xshm`. The check requires a segment attached by both sides and fails if any segment created by the client survives exit.
 
 ## Porting the raster cache
 

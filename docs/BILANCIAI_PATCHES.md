@@ -20,6 +20,8 @@ The fork carries six runtime changes and one packaging change. The correctness f
 
 The stroke fast path accepts known CPU surfaces, a finite native width above one pixel, undashed strokes and a unit linear transform with identity perspective. Translation is supported. A fresh process with `AVALONIA_STROKE_CACHE=0` disables the optimization. The raster cache is separate and holds at most 7 MiB of pixels per eligible software target. Its gradient path is limited to opaque two-stop linear backgrounds at the origin. Its shadow path preserves the destination clip.
 
+The [XShm lifetime fix](BILANCIAI_SOFTWARE_PORT.md#xshm-lifetime) in 12.2.2.2 extends BIL-AVA-012 to cover client exit in both full and partial presentation modes.
+
 ## Historical IDs
 
 | Patch ID | What remains |
@@ -44,9 +46,11 @@ The stroke fast path accepts known CPU surfaces, a finite native width above one
 | Closed-hole strokes and framebuffer recovery | `eb593e254` | `fa0799e80` |
 | Partial XShm presentation and Skia lock regressions | `ae7009439` | `cb3622d2c` |
 | Software raster cache, gradient stops, pixel tests and benchmark | `d35281dea` | `c28784df1` |
+| XShm segment lifetime and client exit check | Added in 12.2.2.2 | `b9db67a4b` |
 | Desktop packaging | `3bd04145d` | `927b2833a` |
 | Designer cleanup and NUKE schema | `fccd4d9ff` | `e600f52a1` |
 | Verify qualified X11 sources during packaging | `56d2177d1` | `81fcae45e` |
 | Verify raster cache and surface sources during packaging | `b22fcee30` | `4f63769c1` |
+| Verify System V IPC bindings during packaging | Added in 12.2.2.2 | `70e279843` |
 
 The table includes tests and packaging prerequisites. Follow the [port procedure](BILANCIAI_SOFTWARE_PORT.md) to replay the series. Publication records and hardware measurements stay with the build they describe.

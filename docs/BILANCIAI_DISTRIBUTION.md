@@ -1,8 +1,6 @@
 # Bilanciai desktop distribution for Avalonia 12.2.2
 
-All **23 desktop packages at 12.2.2.1** were published on **2026-12-18**. The annotated tag [bilanciai/12.2.2.1](https://github.com/Soc-Coop-Bilanciai/Avalonia/tree/bilanciai/12.2.2.1) identifies the packaged commit `a5268be6498b1a967b0f1bf647295d8005a3d7ee`. An empty-cache restore from the corporate feed matched all 23 SHA-256 values. The local archive includes the 23 symbol packages. [Package inventory](bilanciai-releases/12.2.2.1.json) · [NuGet feed](https://artifacts.coopbilanciai.it/nuget/v3/index.json)
-
-This release carries the [active patch series](BILANCIAI_PATCHES.md) from 12.2.1.3 onto official Avalonia 12.2.2. It includes the Avalonia-side raster optimizations and uses standard SkiaSharp packages. The [qualification record](BILANCIAI_QUALIFICATION.md) distinguishes results for this version from earlier measurements.
+Release **12.2.2.2** fixes XShm shared memory cleanup on client exit. It retains the [active patch series](BILANCIAI_PATCHES.md) and standard SkiaSharp packages. [Qualification record](BILANCIAI_QUALIFICATION.md)
 
 Revision **12.2.1.3** adds the per-target software raster cache for repeated shadows and opaque linear backgrounds and reads gradient stops in one pass. Eligible drawing contexts use it automatically. Avalonia.Skia declares SkiaSharp 3.119.4 as its minimum. Other dependencies can raise the resolved version. [Configuration and measurements](bilanciai-releases/12.2.1-software-raster.md)
 
@@ -18,7 +16,7 @@ $env:NUGET_PACKAGES = (dotnet nuget locals global-packages --list).Split(' ', 2)
 ./build/Bilanciai/Pack.ps1
 ```
 
-The driver uses the official Avalonia.Native **12.2.1** macOS dylib, checks its bytes in the final package, and validates source provenance and internal dependency versions. Only the NuGet version is overridden. Assembly identities, the DesignerSupport version, upstream SkiaSharp, HarfBuzzSharp and independently versioned dependencies follow the official release. The output is `artifacts/nuget`. [Distribution manifest](../build/Bilanciai/distribution.json) · [Build driver](../build/Bilanciai/Pack.ps1)
+The driver uses the official Avalonia.Native **12.2.2** macOS dylib, checks its bytes in the final package, and validates source provenance and internal dependency versions. Only the NuGet version is overridden. Assembly identities, the DesignerSupport version, upstream SkiaSharp, HarfBuzzSharp and independently versioned dependencies follow the official release. The output is `artifacts/nuget`. [Distribution manifest](../build/Bilanciai/distribution.json) · [Build driver](../build/Bilanciai/Pack.ps1)
 
 ## Publish and verify
 
@@ -32,7 +30,7 @@ Restore the published packages from the corporate feed. Use the same properties 
 
 | Consumer | Properties |
 | --- | --- |
-| NextFramework | `-p:AvaloniaPackageVersion=12.2.2.1` |
-| ScreenKeyboard | `-p:AvaloniaPackageVersion=12.2.2.1` |
+| NextFramework | `-p:AvaloniaPackageVersion=12.2.2.2` |
+| ScreenKeyboard | `-p:AvaloniaPackageVersion=12.2.2.2` |
 
-Earlier inventories identify the original package bytes. [12.2.1.3 archive](bilanciai-releases/12.2.1.3.json) · [12.2.1.2 archive](bilanciai-releases/12.2.1.2.json) · [12.2.1.1 archive](bilanciai-releases/12.2.1.1.json) · [12.2.0.1 archive](bilanciai-releases/12.2.0.1.json) · [12.1.5.2 archive](bilanciai-releases/12.1.5.2.json)
+Earlier inventories identify the original package bytes. [12.2.2.1 archive](bilanciai-releases/12.2.2.1.json) · [12.2.1.3 archive](bilanciai-releases/12.2.1.3.json) · [12.2.1.2 archive](bilanciai-releases/12.2.1.2.json) · [12.2.1.1 archive](bilanciai-releases/12.2.1.1.json) · [12.2.0.1 archive](bilanciai-releases/12.2.0.1.json) · [12.1.5.2 archive](bilanciai-releases/12.1.5.2.json)

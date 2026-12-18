@@ -1,5 +1,11 @@
 # Bilanciai 12.2.2 qualification
 
+## 12.2.2.2 XShm lifetime fix
+
+On 2026-12-18, cb-next on BSP 0.78.0 ran the same readout benchmark with the published 12.2.2.1 assemblies, replacing only Avalonia.X11.dll for the candidate. A private Xwayland server remained alive across client exits. In A/B/B/A order per mode, the release left two unattached segments after each full-frame exit and one after each partial exit. The candidate left zero after all four normal exits and after a forced exit in each mode. The [lifetime check](BILANCIAI_SOFTWARE_PORT.md#xshm-lifetime) ran before the private IPC namespace was removed.
+
+All six X11 damage stages matched across the two candidate modes. Two in-flight buffers, clipped disjoint damage, empty damage and cancellation also passed. RemoteAutoPilot run `19dea0e3-01a4-4772-98ea-6cdf0e2adce3` exited with code 0.
+
 ## 12.2.2.1 desktop port
 
 The build starts at official `12.2.2` (`544998eebf83ef4682b3201b40118a5554f9a69d`). The nine runtime and test commits and four packaging commits match their 12.2.1.3 source patches by stable Git patch ID. The last runtime commit is `c28784df18e4934e2b3f41bb2b526197587efa86`. See the [register](BILANCIAI_PATCHES.md) and [source manifest](../build/Bilanciai/software.json).

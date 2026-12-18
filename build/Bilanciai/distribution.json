@@ -1,8 +1,8 @@
 {
   "upstreamTag": "12.2.2",
   "upstreamCommit": "544998eebf83ef4682b3201b40118a5554f9a69d",
-  "qualifiedCommit": "c28784df18e4934e2b3f41bb2b526197587efa86",
-  "revision": 1,
+  "qualifiedCommit": "b9db67a4bbd9625ed26dfe19f57e27f8c9ae21a5",
+  "revision": 2,
   "repositoryUrl": "https://github.com/Soc-Coop-Bilanciai/Avalonia",
   "publishSource": "https://artifacts.coopbilanciai.it/nuget/v3/index.json"
 }
