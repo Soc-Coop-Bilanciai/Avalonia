@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "state": "prepared",
+  "upstream": {
+    "tag": "12.2.2",
+    "commit": "544998eebf83ef4682b3201b40118a5554f9a69d"
+  },
+  "branch": "bilanciai/12.2.2",
+  "portedFrom": {
+    "branch": "bilanciai/12.2.1",
+    "commit": "b42b0546b8eb67f451bd9c94336c7950c508a868"
+  },
+  "functionalSourceCommit": "c28784df18e4934e2b3f41bb2b526197587efa86",
+  "sourceHeadIncludingAdditionalTests": "c28784df18e4934e2b3f41bb2b526197587efa86",
+  "dependencyBaseline": {
+    "SkiaSharp": "3.119.4",
+    "HarfBuzzSharp": "8.3.1.3"
+  },
+  "runtimePolicy": {
+    "framebuffer": "For ARM64 X11 software weighing terminals, enable UseXShmFramebuffer and UsePartialPresentation. Keep UseRetainedFramebuffer enabled for the serial fallback on ineligible windows.",
+    "frameRate": "upstream or application-owned",
+    "globalArmProfile": false,
+    "productionRasterProfiler": false,
+    "strokeCache": {
+      "enabledByDefault": true,
+      "diagnosticDisableEnvironment": "AVALONIA_STROKE_CACHE=0"
+    }
+  },
+  "series": [
+    {
+      "commit": "ec0ade188b38d8de4dfd092599fd7ca7dba0ab91",
+      "cherryPickedFrom": "6fb2fb958a30785a324ce5b576602b85b6915a60",
+      "patchIds": [
+        "BIL-AVA-009"
+      ],
+      "role": "TextBlock layout reuse",
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "552d61e15f5ef0232b6a89a5899c61339470d3a2",
+      "cherryPickedFrom": "7f9fcb3d9df913e07385c7bf8903312608dec454",
+      "patchIds": [
+        "BIL-AVA-001",
+        "BIL-AVA-007"
+      ],
+      "role": "Software stroke cache and native path lifetime on immutable geometry",
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "777a359c96d3e2e525e68fc7182924d0cfd3366b",
+      "cherryPickedFrom": "ca1970a63acb274f6a467846563aad30ca8ca218",
+      "patchIds": [
+        "BIL-AVA-007"
+      ],
+      "role": "Framebuffer release on failed context creation",
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "0d4feb8d6c4ff9a5c3cddf1247aeef1cea79fa34",
+      "cherryPickedFrom": "6e25d2230a0ad0cf20a615a30281faa4b662ac9f",
+      "patchIds": [
+        "BIL-AVA-002"
+      ],
+      "role": "Shadow fidelity tests",
+      "testsOnly": true,
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "52e377d901c6afef4b2b0aff4e21c0e6a21fdc9a",
+      "cherryPickedFrom": "0d4b0769ccdba0c0022a53b067c18e60c12a2778",
+      "patchIds": [
+        "BIL-AVA-010"
+      ],
+      "role": "Carousel container ownership and transition cancellation",
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "2c4a4c20a67281b820854f2fcdd13eb56642d15c",
+      "cherryPickedFrom": "5346ed2d7c9f642ec8552ab5dc5825172dafac44",
+      "patchIds": [
+        "BIL-AVA-008"
+      ],
+      "role": "Public geometry measurement regression on upstream immutable geometry",
+      "testsOnly": true,
+      "requiresEarlierSeriesCommits": []
+    },
+    {
+      "commit": "fa0799e80dba8550feb9f973b446eaf7728cb0d4",
+      "cherryPickedFrom": "eb593e25491e3f6480143b9d496a93db5b074e89",
+      "patchIds": [
+        "BIL-AVA-001",
+        "BIL-AVA-007"
+      ],
+      "role": "Closed-hole stroke parity and framebuffer recovery tests",
+      "testsOnly": true,
+      "requiresEarlierSeriesCommits": [
+        "552d61e15f5ef0232b6a89a5899c61339470d3a2",
+        "777a359c96d3e2e525e68fc7182924d0cfd3366b"
+      ]
+    },
+    {
+      "commit": "cb3622d2cf8c31440dfb1bb7142899d34a5da7b6",
+      "cherryPickedFrom": "ae70094396abedc8d3179f69ee2671b202cb027d",
+      "patchIds": [
+        "BIL-AVA-012"
+      ],
+      "role": "Partial presentation in the upstream XShm software framebuffer and Skia lock regressions",
+      "requiresEarlierSeriesCommits": [
+        "777a359c96d3e2e525e68fc7182924d0cfd3366b"
+      ]
+    },
+    {
+      "commit": "c28784df18e4934e2b3f41bb2b526197587efa86",
+      "patchIds": [
+        "BIL-AVA-013"
+      ],
+      "role": "Per-target software shadow and gradient cache, single-pass gradient stops, pixel tests and benchmark",
+      "requiresEarlierSeriesCommits": [
+        "cb3622d2cf8c31440dfb1bb7142899d34a5da7b6"
+      ],
+      "cherryPickedFrom": "d35281dea4eb316f47ff147c9940f7288fb27574"
+    }
+  ],
+  "packagingSeries": [
+    {
+      "commit": "927b2833a63cc6076a544495fb478f04b70c8272",
+      "cherryPickedFrom": "3bd04145d2457c9be1c63b19b410bfcadf128257",
+      "patchIds": [
+        "BIL-AVA-006"
+      ],
+      "role": "Desktop packaging"
+    },
+    {
+      "commit": "e600f52a17dce85eccae4dc3ec12bc0a8442ffe2",
+      "cherryPickedFrom": "fccd4d9ff8865b7785e176f2cb11a89ac534ec65",
+      "patchIds": [
+        "BIL-AVA-006"
+      ],
+      "role": "Preserve designer dependencies and synchronize the NUKE schema"
+    },
+    {
+      "commit": "81fcae45e6959da0ee800ccc15563230a6385cc6",
+      "patchIds": [
+        "BIL-AVA-006"
+      ],
+      "role": "Verify qualified X11 framebuffer sources when packing",
+      "cherryPickedFrom": "56d2177d1c51b2ebd014fc5c722777f485c4e9ee"
+    },
+    {
+      "commit": "4f63769c15764fce3dbe8ffaa8595054525a6cb4",
+      "patchIds": [
+        "BIL-AVA-006"
+      ],
+      "role": "Verify qualified software raster cache and surface owner when packing",
+      "cherryPickedFrom": "b22fcee307fb0e89a6599bbb96177a325db42922"
+    }
+  ],
+  "patches": [
+    {
+      "id": "BIL-AVA-001",
+      "status": "carry",
+      "note": "Use the immutable geometry's own bounded software stroke cache with the draw/eviction lock from 007."
+    },
+    {
+      "id": "BIL-AVA-002",
+      "status": "retire",
+      "note": "Keep eight image-blur fidelity cases. The mask substitution remains retired."
+    },
+    {
+      "id": "BIL-AVA-003",
+      "status": "retire",
+      "note": "Tiled repaint and fixed halos lacked general pixel parity."
+    },
+    {
+      "id": "BIL-AVA-004",
+      "status": "retire",
+      "note": "Use the independent harness for complete frame timing."
+    },
+    {
+      "id": "BIL-AVA-005",
+      "status": "retire",
+      "note": "Upstream and application timers own cadence."
+    },
+    {
+      "id": "BIL-AVA-006",
+      "status": "carry",
+      "note": "Retain desktop packaging, pin the distribution to 12.2.2 and verify qualified sources."
+    },
+    {
+      "id": "BIL-AVA-007",
+      "status": "carry",
+      "note": "Keep native outline use and eviction under the same lock and retain independent framebuffer error cleanup."
+    },
+    {
+      "id": "BIL-AVA-008",
+      "status": "superseded",
+      "note": "Upstream #22247 replaces the geometry after editing. Retain length, point and segment regression coverage at the public API."
+    },
+    {
+      "id": "BIL-AVA-009",
+      "status": "carry",
+      "note": "Publish the arranged constraint before remeasuring embedded controls. Reuse the layout only for unchanged inline sizes, constraints and supported alignment."
+    },
+    {
+      "id": "BIL-AVA-010",
+      "status": "carry",
+      "note": "Keep carousel own-container lifecycle and transition cancellation fixes."
+    },
+    {
+      "id": "BIL-AVA-011",
+      "status": "retire",
+      "note": "Keep the private SHM implementation retired. Avalonia provides the upstream X11PlatformOptions.UseXShmFramebuffer option."
+    },
+    {
+      "id": "BIL-AVA-012",
+      "status": "carry",
+      "note": "Pass compositor damage through Skia to upstream XShm. Repair the acquired image by its history and present only current window damage with one completion per submitted image."
+    },
+    {
+      "id": "BIL-AVA-013",
+      "status": "carry",
+      "note": "Reuse repeated outer shadows and opaque linear backgrounds on BGRA8888 premultiplied software targets. Keep the Skia image blur and include the clip in the cache key. Read gradient stops in one pass."
+    }
+  ],
+  "qualification": {
+    "host": "Windows x64",
+    "sdk": "11.0.101",
+    "testRuntime": ".NET 10.0.16",
+    "skia": {
+      "passed": 904,
+      "skipped": 11,
+      "failed": 0
+    },
+    "focusedControls": {
+      "passed": 154,
+      "failed": 0
+    },
+    "partialPresentationHistory": {
+      "passed": 7,
+      "failed": 0
+    },
+    "desktop": {
+      "packageVersion": "12.2.2.1"
+    },
+    "consumerAcceptance": "pending"
+  }
+}

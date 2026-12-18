@@ -1,0 +1,264 @@
+{
+  "version": "12.2.1.2",
+  "upstreamTag": "12.2.1",
+  "upstreamCommit": "f82550b9cd828c89a362de308cf57e433b6f147f",
+  "qualifiedCommit": "ae70094396abedc8d3179f69ee2671b202cb027d",
+  "forkCommit": "227f4275145a69cfbe57976dca50d27a9c866e5f",
+  "repositoryUrl": "https://github.com/Soc-Coop-Bilanciai/Avalonia",
+  "patches": [
+    {
+      "commit": "6fb2fb958a30785a324ce5b576602b85b6915a60",
+      "ids": [
+        "BIL-AVA-009"
+      ]
+    },
+    {
+      "commit": "7f9fcb3d9df913e07385c7bf8903312608dec454",
+      "ids": [
+        "BIL-AVA-001",
+        "BIL-AVA-007"
+      ]
+    },
+    {
+      "commit": "ca1970a63acb274f6a467846563aad30ca8ca218",
+      "ids": [
+        "BIL-AVA-007"
+      ]
+    },
+    {
+      "commit": "6e25d2230a0ad0cf20a615a30281faa4b662ac9f",
+      "ids": [
+        "BIL-AVA-002"
+      ]
+    },
+    {
+      "commit": "0d4b0769ccdba0c0022a53b067c18e60c12a2778",
+      "ids": [
+        "BIL-AVA-010"
+      ]
+    },
+    {
+      "commit": "5346ed2d7c9f642ec8552ab5dc5825172dafac44",
+      "ids": [
+        "BIL-AVA-008"
+      ]
+    },
+    {
+      "commit": "eb593e25491e3f6480143b9d496a93db5b074e89",
+      "ids": [
+        "BIL-AVA-001",
+        "BIL-AVA-007"
+      ]
+    },
+    {
+      "commit": "3bd04145d2457c9be1c63b19b410bfcadf128257",
+      "ids": [
+        "BIL-AVA-006"
+      ]
+    },
+    {
+      "commit": "fccd4d9ff8865b7785e176f2cb11a89ac534ec65",
+      "ids": [
+        "BIL-AVA-006"
+      ]
+    },
+    {
+      "commit": "72769e4432abfd5459ddfd6d069d3d6d59917f75",
+      "ids": [
+        "BIL-AVA-006"
+      ]
+    },
+    {
+      "commit": "b632baf291d3148adb9cfeca9ca235a84a8ad065",
+      "ids": [
+        "BIL-AVA-006"
+      ]
+    },
+    {
+      "commit": "f65bcca79b67b946ee014df3eceff56d7c4992ec",
+      "ids": [
+        "BIL-AVA-006"
+      ]
+    },
+    {
+      "commit": "3e551233fcd1ee85f8830f5cdbcc5b75ed01e1cf",
+      "ids": [
+        "BIL-AVA-006"
+      ]
+    },
+    {
+      "commit": "ae70094396abedc8d3179f69ee2671b202cb027d",
+      "ids": [
+        "BIL-AVA-012"
+      ]
+    },
+    {
+      "commit": "d66f9108da2006415d3a858f11891d4fd8bbe53b",
+      "ids": [
+        "BIL-AVA-012"
+      ]
+    },
+    {
+      "commit": "56d2177d1c51b2ebd014fc5c722777f485c4e9ee",
+      "ids": [
+        "BIL-AVA-006"
+      ]
+    },
+    {
+      "commit": "227f4275145a69cfbe57976dca50d27a9c866e5f",
+      "ids": [
+        "BIL-AVA-006",
+        "BIL-AVA-012"
+      ]
+    }
+  ],
+  "nativeInput": {
+    "url": "https://api.nuget.org/v3-flatcontainer/avalonia.native/12.2.1/avalonia.native.12.2.1.nupkg",
+    "sha256": "B2E80FDFA1E56B51B0871A9E0D6B530007814A644E79A697D13905D25C83346A",
+    "dylibSha256": "51AFEF2E145D5DF39717DE71D5784DF7F79BB9AC4E24BDF76F8D7A84A708F586"
+  },
+  "bunInput": {
+    "version": "1.3.4",
+    "executableSha256": "300C47285AAE4175C840128055C1ADD37BA3690B82B15C81F1A289F6530789B9"
+  },
+  "packages": [
+    {
+      "id": "Avalonia",
+      "version": "12.2.1.2",
+      "file": "Avalonia.12.2.1.2.nupkg",
+      "sha256": "C83FB165F629A08808BB53063C65B7A65A2DE7B1E65C46CEDE2AD475AD66C63B"
+    },
+    {
+      "id": "Avalonia.Controls.ColorPicker",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Controls.ColorPicker.12.2.1.2.nupkg",
+      "sha256": "6F2E9CE252C990570DF63A221CE7E23028F68815BB4865625E27B119A778705B"
+    },
+    {
+      "id": "Avalonia.Desktop",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Desktop.12.2.1.2.nupkg",
+      "sha256": "9DB68D33B643BC55E12D532AC12AA0B0285E8A342F2AFE4F5908A30E8BB88AA2"
+    },
+    {
+      "id": "Avalonia.Fonts.Inter",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Fonts.Inter.12.2.1.2.nupkg",
+      "sha256": "CB9981CE9D96F45F39F7295C0073C88C2B7D301660A86BC7FD78724C1C6349F1"
+    },
+    {
+      "id": "Avalonia.FreeDesktop",
+      "version": "12.2.1.2",
+      "file": "Avalonia.FreeDesktop.12.2.1.2.nupkg",
+      "sha256": "A097BC1BE9971F70AF31E45259654C1DE11167A666ACB5D72E94F1F95E83C2A2"
+    },
+    {
+      "id": "Avalonia.FreeDesktop.AtSpi",
+      "version": "12.2.1.2",
+      "file": "Avalonia.FreeDesktop.AtSpi.12.2.1.2.nupkg",
+      "sha256": "C1AA12496FC2C0833DF32D755B09E301B8C5D757C6F4FC92BFAD06B15722E4A1"
+    },
+    {
+      "id": "Avalonia.HarfBuzz",
+      "version": "12.2.1.2",
+      "file": "Avalonia.HarfBuzz.12.2.1.2.nupkg",
+      "sha256": "147FFE15108F66DD6E551EC3778D9926EBB129B8B382463848EB7328246272DA"
+    },
+    {
+      "id": "Avalonia.Headless",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Headless.12.2.1.2.nupkg",
+      "sha256": "D11FF443B658F3CBEF1E864E2A1A6686E7D39A2C187B93F9EF51BA1322C1EE0B"
+    },
+    {
+      "id": "Avalonia.Headless.NUnit",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Headless.NUnit.12.2.1.2.nupkg",
+      "sha256": "07BF8BD2C53EBC97D86DF0B3EA6E5F86F34BBD3DF8AA6CE69111DF8FDA4DC0C6"
+    },
+    {
+      "id": "Avalonia.Headless.Vnc",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Headless.Vnc.12.2.1.2.nupkg",
+      "sha256": "58ECDC68F62762D4594ADC119B4A8764CFD9C48DACA05D4E3D2861D790027CC0"
+    },
+    {
+      "id": "Avalonia.Headless.XUnit",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Headless.XUnit.12.2.1.2.nupkg",
+      "sha256": "03273D70BE345359967C5CDDB6B05BFA333B54D7C2511437D101477542CEA08B"
+    },
+    {
+      "id": "Avalonia.LinuxFramebuffer",
+      "version": "12.2.1.2",
+      "file": "Avalonia.LinuxFramebuffer.12.2.1.2.nupkg",
+      "sha256": "CEEFB44B12B1A3D52D917E6F04A25338834E84970E440288EC94CEFBA31E9004"
+    },
+    {
+      "id": "Avalonia.Markup.Xaml.Loader",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Markup.Xaml.Loader.12.2.1.2.nupkg",
+      "sha256": "B9AE0382481318FBFA505C0D21F4995F469CBDFA888AB0549B48B9BEEF2EB8CA"
+    },
+    {
+      "id": "Avalonia.Native",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Native.12.2.1.2.nupkg",
+      "sha256": "064AA44C7F466AACAB1A6FBA6182BA87B621665F38AE7DA7FF62E09DC7A236F0"
+    },
+    {
+      "id": "Avalonia.Remote.Protocol",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Remote.Protocol.12.2.1.2.nupkg",
+      "sha256": "1C721947D0EF6BDC68B0AC912F1CC1357EAB74ED1243109434C6A7A4271A6280"
+    },
+    {
+      "id": "Avalonia.Skia",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Skia.12.2.1.2.nupkg",
+      "sha256": "C480C313D03E0C3227BE5548635A8E0E3233A36DDFD5D2F490A635F14EDB26AB"
+    },
+    {
+      "id": "Avalonia.Themes.Fluent",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Themes.Fluent.12.2.1.2.nupkg",
+      "sha256": "0E7DF8D4BE178657C9A8B0483E7AA3371DEC155CEBB723A2DA868D3E817E52F2"
+    },
+    {
+      "id": "Avalonia.Themes.Fluent2",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Themes.Fluent2.12.2.1.2.nupkg",
+      "sha256": "D263E5D02A1756983A893BDF3F1D83E72064BB2D80FE1045B1A8EE4BCBF72527"
+    },
+    {
+      "id": "Avalonia.Themes.Simple",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Themes.Simple.12.2.1.2.nupkg",
+      "sha256": "E3B7CD3E3268D2207AA92CAFDD06C7A2755C17A82829839154BB2CE31FBE6715"
+    },
+    {
+      "id": "Avalonia.Wayland",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Wayland.12.2.1.2.nupkg",
+      "sha256": "CC6385CBC1C859F98B86BC0314A0616B424B1426EFDD2B5E701C8828618DB484"
+    },
+    {
+      "id": "Avalonia.Win32",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Win32.12.2.1.2.nupkg",
+      "sha256": "8B7CBE2332DB8DC9AC4275043145F81454C8C35872762ED84CA7DC5B46EFFF2C"
+    },
+    {
+      "id": "Avalonia.Win32.Interoperability",
+      "version": "12.2.1.2",
+      "file": "Avalonia.Win32.Interoperability.12.2.1.2.nupkg",
+      "sha256": "BA3AEC1AFAD90C24EDC0C562D1E64DEFCAFB27A15156A44F7E9EBBD9E0FB42F7"
+    },
+    {
+      "id": "Avalonia.X11",
+      "version": "12.2.1.2",
+      "file": "Avalonia.X11.12.2.1.2.nupkg",
+      "sha256": "8BBE170BEBE57A2BB7842AA16177AF7F49665D9BCC8347D948B847A0FA5CFE2B"
+    }
+  ]
+}
