@@ -4,9 +4,11 @@
 
 The [cb-next raster trials](bilanciai-releases/12.2.1-software-raster.md) compare repeated shadows and gradients against the 12.2.1.2 baseline. The [NextFramework dashboard on X11](bilanciai-releases/12.2.1-software-raster.md#nextframework-on-x11) improved from 10.46 to 15.41 FPS. The weight readout held 23.7 FPS with 35% fewer managed bytes allocated per frame. All eight captures matched at both Skia and X11 level.
 
-The renderer at `d35281dea` passed the Skia suite (893 passed, 11 skipped), the affected Controls tests (154 passed) and compositor damage history (7 passed) on Windows x64, .NET 10.0.16. The managed and native SkiaSharp packages remain at 3.119.4.
+The renderer at `d35281dea` passed the Skia suite (893 passed, 11 skipped), the affected Controls tests (154 passed) and compositor damage history (7 passed) on Windows x64, .NET 10.0.16. Those tests and the standalone benchmark used SkiaSharp 3.119.4. The full NexT dependency graph resolved SkiaSharp 4.151.1 through its SVG dependencies. Both use the standard SkiaSharp native packages.
 
 The clean build at `c1e2e0d7c` produced 23 packages with SDK 11.0.101. All 91 public implementation and reference assemblies retained their identities and passed strict ApiCompat against official 12.2.1. A fresh restore from the corporate feed matched every package hash. A net10.0 desktop consumer compiled the terminal X11 options and resolved ten fork packages at 12.2.1.3. [Published inventory](bilanciai-releases/12.2.1.3.json)
+
+On 2026-12-18, another empty-cache restore from the corporate feed matched all 23 archived SHA-256 values and the annotated tag still resolved to the packaged commit. The documentation review left those published bytes unchanged.
 
 ## 12.2.1.2 partial XShm presentation
 

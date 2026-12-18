@@ -2,7 +2,7 @@
 
 All **23 desktop packages at 12.2.1.3** were published on **2026-12-17**. The annotated tag `bilanciai/12.2.1.3` points to the packaged commit `c1e2e0d7ce1fd80c9ad2f2bd5c7cb4cebba59dcb`. An empty-cache restore from the corporate feed matched every archived SHA-256. The 23 symbol packages are archived alongside the local release. [Package inventory](bilanciai-releases/12.2.1.3.json) · [NuGet feed](https://artifacts.coopbilanciai.it/nuget/v3/index.json)
 
-Revision **12.2.1.3** adds the per-target software raster cache for repeated shadows and opaque linear backgrounds and reads gradient stops in one pass. Eligible drawing contexts use it automatically. The managed and native SkiaSharp dependencies remain at 3.119.4. [Configuration and measurements](bilanciai-releases/12.2.1-software-raster.md)
+Revision **12.2.1.3** adds the per-target software raster cache for repeated shadows and opaque linear backgrounds and reads gradient stops in one pass. Eligible drawing contexts use it automatically. Avalonia.Skia declares SkiaSharp 3.119.4 as its minimum. Other dependencies can raise the resolved version. [Configuration and measurements](bilanciai-releases/12.2.1-software-raster.md)
 
 Revision **12.2.1.2** adds partial presentation to the software XShm backend. On ARM64 weighing terminals, select `X11RenderingMode.Software` and set both `X11PlatformOptions.UseXShmFramebuffer` and `UsePartialPresentation` to true. Keep `UseRetainedFramebuffer = true` for the serial fallback. Applications that enable only XShm keep full-frame presentation. [Configuration and cb-next results](bilanciai-releases/12.2.1-xshm-dirty-rect.md)
 
@@ -30,7 +30,7 @@ Restore the published packages from the corporate feed. Use the same properties 
 
 | Consumer | Properties |
 | --- | --- |
-| NextFramework | `-p:AvaloniaUpstreamVersion=12.2.1 -p:AvaloniaForkRevision=3` |
+| NextFramework | `-p:AvaloniaPackageVersion=12.2.1.3` |
 | ScreenKeyboard | `-p:AvaloniaPackageVersion=12.2.1.3` |
 
 Earlier inventories identify the original package bytes. [12.2.1.2 archive](bilanciai-releases/12.2.1.2.json) · [12.2.1.1 archive](bilanciai-releases/12.2.1.1.json) · [12.2.0.1 archive](bilanciai-releases/12.2.0.1.json) · [12.1.5.2 archive](bilanciai-releases/12.1.5.2.json)
