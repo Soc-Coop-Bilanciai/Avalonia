@@ -6,6 +6,12 @@ The build starts at official `12.2.2` (`544998eebf83ef4682b3201b40118a5554f9a69d
 
 On Windows x64, SDK 11.0.101 and .NET 10.0.16, the Release build passed 904 Skia tests with 11 skips, 154 TextBlock and carousel tests and seven compositor damage-history tests.
 
+The [packaged commit](bilanciai-releases/12.2.2.1.json) is `a5268be64`. All 91 public implementation and reference assemblies retained their identities and passed strict ApiCompat against official 12.2.2. All 23 package hashes matched a fresh corporate feed restore. A net10.0 desktop consumer resolved ten fork packages and compiled the three X11 options without warnings.
+
+A separate Release publish of NexT at `15d921b2867946b7b26ec06fdd9fe396d9d7fc24` used the local release packages with `-p:AvaloniaPackageVersion=12.2.2.1` for Linux ARM64, self-contained composite ReadyToRun. All twelve resolved fork packages matched the release manifest. The application retained standard SkiaSharp 4.151.1 and HarfBuzzSharp 14.4.0 via its SVG dependencies. CS9057 prevented the existing icon inventory generator from running due to a Roslyn version mismatch. This was a build check. The complete application was neither deployed nor run.
+
+On cb-next with BSP 0.78.0, all ten raster scenes matched 12.2.1.3. On 12.2.2.1, the full and partial XShm paths matched in eight fixed-phase captures and six damage stages. Partial presentation reduced median system CPU on readout updates from 18.06% to 12.20% at about 23.72 FPS. Both paths left one or two unattached SHM segments after exit in the isolated test namespace. [Device report and trial data](bilanciai-releases/12.2.2.1-x11.md)
+
 The following historical records apply to the named builds only.
 
 ## 12.2.1.3 software raster cache

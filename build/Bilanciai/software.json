@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "state": "prepared",
+  "state": "published",
   "upstream": {
     "tag": "12.2.2",
     "commit": "544998eebf83ef4682b3201b40118a5554f9a69d"
@@ -240,7 +240,33 @@
       "failed": 0
     },
     "desktop": {
-      "packageVersion": "12.2.2.1"
+      "packageVersion": "12.2.2.1",
+      "packagedCommit": "a5268be6498b1a967b0f1bf647295d8005a3d7ee",
+      "packageCount": 23,
+      "strictApiAndAssemblyIdentityComparisons": 91,
+      "verifiedFeedPackageHashes": 23,
+      "consumerSmoke": "A net10.0 Avalonia.Desktop consumer compiled the terminal X11 options with ten fork packages. A separate linux-arm64 composite ReadyToRun NexT publish matched twelve fork packages, with CS9057 on the icon generator."
+    },
+    "targetHardware": "cb-next i.MX8M Mini, four ARM64 cores, BSP 0.78.0-tdx7.8.0-devel-20261218093733, private Xwayland, 1024 x 600. Physical-panel timing pending.",
+    "softwareRaster": {
+      "baselineVersion": "12.2.1.3",
+      "qualifiedCommit": "c28784df18e4934e2b3f41bb2b526197587efa86",
+      "matchingRasterScenes": 10,
+      "timedRuns": 6,
+      "measurementFile": "docs/bilanciai-releases/12.2.2.1-software-raster.csv"
+    },
+    "x11PartialPresentation": {
+      "packageVersion": "12.2.2.1",
+      "timedRuns": 12,
+      "matchingWindowCaptures": 8,
+      "matchingDamageStages": 6,
+      "nativeBufferChecks": 3,
+      "weightSystemCpuPercentFullFrame": 18.06,
+      "weightSystemCpuPercentPartial": 12.20,
+      "unusedSegmentsAfterExit": [1, 2],
+      "bytesPerSegment": 2457600,
+      "measurementFile": "docs/bilanciai-releases/12.2.2.1-x11.csv",
+      "report": "docs/bilanciai-releases/12.2.2.1-x11.md"
     },
     "consumerAcceptance": "pending"
   }
