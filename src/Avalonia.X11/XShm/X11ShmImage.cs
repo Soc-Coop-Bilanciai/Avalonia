@@ -15,44 +15,60 @@ internal sealed unsafe class X11ShmImage : IDisposable, IPartialPresentationBuff
     private readonly IntPtr _deferredDisplay;
     private XImage* _shmImage;
     private XShmSegmentInfo* _shmSegmentInfo;
+    private readonly bool _removeOnDispose;
     private int _disposed;
     
     public X11ShmImage(PixelSize size, IntPtr deferredDisplay, IntPtr visual, int depth)
     {
+        Debug.Assert(depth is 32, "The PixelFormat must be Bgra8888, so that the depth should be 32.");
+        var mapLength = checked((nint)size.Width * ByteSizeOfPixel * size.Height);
+
+        Size = size;
         _deferredDisplay = deferredDisplay;
         // The XShmSegmentInfo struct will be stored in XImage, and it must pin the address.
         _shmSegmentInfo = (XShmSegmentInfo*)Marshal.AllocHGlobal(Marshal.SizeOf<XShmSegmentInfo>());
-        
+        *_shmSegmentInfo = new XShmSegmentInfo { readOnly = 1 };
+
         const int ZPixmap = 2;
-
-        var width = size.Width;
-        var height = size.Height;
-
-        Size = size;
-
-        Debug.Assert(depth is 32, "The PixelFormat must be Bgra8888, so that the depth should be 32.");
-
         _shmImage = XShmCreateImage(deferredDisplay, visual, (uint)depth, ZPixmap, IntPtr.Zero, _shmSegmentInfo,
-            (uint)width, (uint)height);
-
-        var mapLength = new IntPtr(width * ByteSizeOfPixel * height);
-        var shmid = shmget(IPC_PRIVATE, mapLength, IPC_CREAT | 0777);
-        _shmSegmentInfo->shmid = shmid;
-
-        var shmaddr = shmat(shmid, IntPtr.Zero, 0);
-
-        if(shmaddr == new IntPtr(-1))
+            (uint)size.Width, (uint)size.Height);
+        if (_shmImage == null)
         {
-            shmctl(shmid, IPC_RMID, IntPtr.Zero);
-            XDestroyImage(_shmImage);
             Marshal.FreeHGlobal((IntPtr)_shmSegmentInfo);
-            throw new InvalidOperationException("Failed to shmat");
+            throw new InvalidOperationException("XShmCreateImage failed.");
         }
 
+        const int ownerReadWrite = 0b110_000_000;
+        var shmid = shmget(IPC_PRIVATE, mapLength, ownerReadWrite);
+        _shmSegmentInfo->shmid = shmid;
+        var shmaddr = shmid < 0 ? new IntPtr(-1) : shmat(shmid, IntPtr.Zero, 0);
         _shmSegmentInfo->shmaddr = shmaddr;
-        _shmImage->data = shmaddr;
+        if (shmaddr == new IntPtr(-1) || XShmAttach(deferredDisplay, _shmSegmentInfo) == 0)
+        {
+            if (shmaddr != new IntPtr(-1))
+            {
+                shmdt(shmaddr);
+            }
 
-        XShmAttach(deferredDisplay, _shmSegmentInfo);
+            if (shmid >= 0)
+            {
+                shmctl(shmid, IPC_RMID, IntPtr.Zero);
+            }
+
+            XDestroyImage(_shmImage);
+            Marshal.FreeHGlobal((IntPtr)_shmSegmentInfo);
+            throw new InvalidOperationException("Failed to allocate or attach the XShm segment.");
+        }
+
+        _shmImage->data = shmaddr;
+        // Wait for the server to attach before marking the segment for deletion on the last detach.
+        XSync(deferredDisplay, false);
+        _removeOnDispose = shmctl(shmid, IPC_RMID, IntPtr.Zero) != 0;
+        if (_removeOnDispose)
+        {
+            Logger.TryGet(LogEventLevel.Warning, LogArea.X11Platform)?.Log(this,
+                "Could not mark XShm segment for removal. Will retry on disposal.");
+        }
 
         Logger.TryGet(LogEventLevel.Debug, LogArea.X11Platform)?.Log(this, "[X11ShmImage] CreateX11ShmImage Size={Size} shmid={Shmid:X} shmaddr={ShmAddr}", Size, shmid, shmaddr);
     }
@@ -114,21 +130,23 @@ internal sealed unsafe class X11ShmImage : IDisposable, IPartialPresentationBuff
     public void Dispose()
     {
         if (Interlocked.Exchange(ref _disposed, 1) != 0)
+        {
             return;
-        
-        // Teardown order per the MIT-SHM spec: detach the server, destroy the image, then drop the segment.
-        // https://xorg.freedesktop.org/archive/X11R7.7/doc/xextproto/shm.html
-        
+        }
+
         XShmDetach(_deferredDisplay, _shmSegmentInfo);
-        
-        // Clear data first so XDestroyImage frees only the XImage structure - the shm segment is ours to drop
-        // below; otherwise XDestroyImage would call free() on the shmat() pointer.
+
+        // XDestroyImage must not free a pointer returned by shmat.
         _shmImage->data = IntPtr.Zero;
         XDestroyImage(_shmImage);
         _shmImage = null;
-        
+
+        if (_removeOnDispose)
+        {
+            shmctl(_shmSegmentInfo->shmid, IPC_RMID, IntPtr.Zero);
+        }
+
         shmdt(_shmSegmentInfo->shmaddr);
-        shmctl(_shmSegmentInfo->shmid, IPC_RMID, IntPtr.Zero);
 
         Marshal.FreeHGlobal((IntPtr)_shmSegmentInfo);
         _shmSegmentInfo = null;

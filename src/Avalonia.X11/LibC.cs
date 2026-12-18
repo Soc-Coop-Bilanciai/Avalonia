@@ -12,11 +12,6 @@ internal static class LibC
     public static extern int shmdt(IntPtr shmaddr);
 
     /// <summary>
-    /// create key if key does not exist
-    /// </summary>
-    public const int IPC_CREAT = 01000;
-
-    /// <summary>
     /// private key
     /// </summary>
     public const int IPC_PRIVATE = 0;
