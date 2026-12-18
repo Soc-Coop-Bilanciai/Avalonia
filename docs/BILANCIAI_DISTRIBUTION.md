@@ -1,6 +1,8 @@
 # Bilanciai desktop distribution for Avalonia 12.2.2
 
-Release **12.2.2.2** fixes XShm shared memory cleanup on client exit. It retains the [active patch series](BILANCIAI_PATCHES.md) and standard SkiaSharp packages. [Qualification record](BILANCIAI_QUALIFICATION.md)
+All **23 desktop packages at 12.2.2.2** were published on **2026-12-18**. The annotated tag [bilanciai/12.2.2.2](https://github.com/Soc-Coop-Bilanciai/Avalonia/tree/bilanciai/12.2.2.2) identifies the packaged commit `33a41d13ee89d7804f699539bb68ae8979304aec`. An empty-cache restore from the corporate feed matched all 23 SHA-256 values. The local archive includes the 23 symbol packages. [Package inventory](bilanciai-releases/12.2.2.2.json) · [NuGet feed](https://artifacts.coopbilanciai.it/nuget/v3/index.json)
+
+Revision **12.2.2.2** fixes XShm shared memory cleanup on client exit. It retains the [active patch series](BILANCIAI_PATCHES.md) and standard SkiaSharp packages. [Qualification record](BILANCIAI_QUALIFICATION.md)
 
 Revision **12.2.1.3** adds the per-target software raster cache for repeated shadows and opaque linear backgrounds and reads gradient stops in one pass. Eligible drawing contexts use it automatically. Avalonia.Skia declares SkiaSharp 3.119.4 as its minimum. Other dependencies can raise the resolved version. [Configuration and measurements](bilanciai-releases/12.2.1-software-raster.md)
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "state": "prepared",
+  "state": "published",
   "upstream": {
     "tag": "12.2.2",
     "commit": "544998eebf83ef4682b3201b40118a5554f9a69d"
@@ -252,7 +252,12 @@
       "failed": 0
     },
     "desktop": {
-      "packageVersion": "12.2.2.2"
+      "packageVersion": "12.2.2.2",
+      "packagedCommit": "33a41d13ee89d7804f699539bb68ae8979304aec",
+      "packageCount": 23,
+      "strictApiAndAssemblyIdentityComparisons": 91,
+      "verifiedFeedPackageHashes": 23,
+      "consumerSmoke": "A net10.0 Avalonia.Desktop consumer compiled the three X11 options and resolved ten fork packages at 12.2.2.2."
     },
     "x11SegmentLifetime": {
       "qualifiedCommit": "b9db67a4bbd9625ed26dfe19f57e27f8c9ae21a5",

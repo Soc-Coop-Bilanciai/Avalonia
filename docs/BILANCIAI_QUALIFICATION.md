@@ -2,6 +2,8 @@
 
 ## 12.2.2.2 XShm lifetime fix
 
+The [release inventory](bilanciai-releases/12.2.2.2.json) covers the 23 desktop packages built at `33a41d13e`. All 91 public implementation and reference assemblies retained their identities and passed strict ApiCompat against official 12.2.2. All 23 package hashes matched a fresh corporate feed restore. A net10.0 desktop consumer resolved ten fork packages at 12.2.2.2 and compiled the X11 options without warnings. The IL of all nine X11ShmImage methods in the net10.0 package matched the device-tested assembly.
+
 On 2026-12-18, cb-next on BSP 0.78.0 ran the same readout benchmark with the published 12.2.2.1 assemblies, replacing only Avalonia.X11.dll for the candidate. A private Xwayland server remained alive across client exits. In A/B/B/A order per mode, the release left two unattached segments after each full-frame exit and one after each partial exit. The candidate left zero after all four normal exits and after a forced exit in each mode. The [lifetime check](BILANCIAI_SOFTWARE_PORT.md#xshm-lifetime) ran before the private IPC namespace was removed.
 
 All six X11 damage stages matched across the two candidate modes. Two in-flight buffers, clipped disjoint damage, empty damage and cancellation also passed. RemoteAutoPilot run `19dea0e3-01a4-4772-98ea-6cdf0e2adce3` exited with code 0.

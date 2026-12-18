@@ -1,0 +1,272 @@
+{
+  "version": "12.2.2.2",
+  "upstreamTag": "12.2.2",
+  "upstreamCommit": "544998eebf83ef4682b3201b40118a5554f9a69d",
+  "qualifiedCommit": "b9db67a4bbd9625ed26dfe19f57e27f8c9ae21a5",
+  "forkCommit": "33a41d13ee89d7804f699539bb68ae8979304aec",
+  "repositoryUrl": "https://github.com/Soc-Coop-Bilanciai/Avalonia",
+  "patches": [
+    {
+      "commit": "ec0ade188b38d8de4dfd092599fd7ca7dba0ab91",
+      "ids": [
+        "BIL-AVA-009"
+      ]
+    },
+    {
+      "commit": "552d61e15f5ef0232b6a89a5899c61339470d3a2",
+      "ids": [
+        "BIL-AVA-001",
+        "BIL-AVA-007"
+      ]
+    },
+    {
+      "commit": "777a359c96d3e2e525e68fc7182924d0cfd3366b",
+      "ids": [
+        "BIL-AVA-007"
+      ]
+    },
+    {
+      "commit": "0d4feb8d6c4ff9a5c3cddf1247aeef1cea79fa34",
+      "ids": [
+        "BIL-AVA-002"
+      ]
+    },
+    {
+      "commit": "52e377d901c6afef4b2b0aff4e21c0e6a21fdc9a",
+      "ids": [
+        "BIL-AVA-010"
+      ]
+    },
+    {
+      "commit": "2c4a4c20a67281b820854f2fcdd13eb56642d15c",
+      "ids": [
+        "BIL-AVA-008"
+      ]
+    },
+    {
+      "commit": "fa0799e80dba8550feb9f973b446eaf7728cb0d4",
+      "ids": [
+        "BIL-AVA-001",
+        "BIL-AVA-007"
+      ]
+    },
+    {
+      "commit": "cb3622d2cf8c31440dfb1bb7142899d34a5da7b6",
+      "ids": [
+        "BIL-AVA-012"
+      ]
+    },
+    {
+      "commit": "c28784df18e4934e2b3f41bb2b526197587efa86",
+      "ids": [
+        "BIL-AVA-013"
+      ]
+    },
+    {
+      "commit": "927b2833a63cc6076a544495fb478f04b70c8272",
+      "ids": [
+        "BIL-AVA-006"
+      ]
+    },
+    {
+      "commit": "e600f52a17dce85eccae4dc3ec12bc0a8442ffe2",
+      "ids": [
+        "BIL-AVA-006"
+      ]
+    },
+    {
+      "commit": "81fcae45e6959da0ee800ccc15563230a6385cc6",
+      "ids": [
+        "BIL-AVA-006"
+      ]
+    },
+    {
+      "commit": "4f63769c15764fce3dbe8ffaa8595054525a6cb4",
+      "ids": [
+        "BIL-AVA-006"
+      ]
+    },
+    {
+      "commit": "a5268be6498b1a967b0f1bf647295d8005a3d7ee",
+      "ids": [
+        "BIL-AVA-006"
+      ]
+    },
+    {
+      "commit": "f3fdb01730ae147a78b12f3045b6191beae6efca",
+      "ids": [
+        "BIL-AVA-006",
+        "BIL-AVA-012",
+        "BIL-AVA-013"
+      ]
+    },
+    {
+      "commit": "b9db67a4bbd9625ed26dfe19f57e27f8c9ae21a5",
+      "ids": [
+        "BIL-AVA-012"
+      ]
+    },
+    {
+      "commit": "70e279843a2653232e7f5e8abe84dff8639f151f",
+      "ids": [
+        "BIL-AVA-006"
+      ]
+    },
+    {
+      "commit": "33a41d13ee89d7804f699539bb68ae8979304aec",
+      "ids": [
+        "BIL-AVA-006",
+        "BIL-AVA-012"
+      ]
+    }
+  ],
+  "nativeInput": {
+    "url": "https://api.nuget.org/v3-flatcontainer/avalonia.native/12.2.2/avalonia.native.12.2.2.nupkg",
+    "sha256": "B35CBAA88286B5E41D47A135AE275C33F38567CA3B3FDF982EE2ABEB7872B70C",
+    "dylibSha256": "CF29A7F29148E2EBA28A6D60CF3D3F4288F50AE1D16F231FEB8FF6AFE999F19E"
+  },
+  "bunInput": {
+    "version": "1.3.4",
+    "executableSha256": "300C47285AAE4175C840128055C1ADD37BA3690B82B15C81F1A289F6530789B9"
+  },
+  "packages": [
+    {
+      "id": "Avalonia",
+      "version": "12.2.2.2",
+      "file": "Avalonia.12.2.2.2.nupkg",
+      "sha256": "1D91594AAC3454B51C0A54057B06DF74503B02D83606DBF664FA3A8DD99F46E0"
+    },
+    {
+      "id": "Avalonia.Controls.ColorPicker",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Controls.ColorPicker.12.2.2.2.nupkg",
+      "sha256": "4E09DEDDA53FD978AE0F006822A7CD25C902AE3F952CD34C98C4CD762E1925C1"
+    },
+    {
+      "id": "Avalonia.Desktop",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Desktop.12.2.2.2.nupkg",
+      "sha256": "79570BFE7C7A9F83AB5BC54EF396FB996DDE8B0270C42D914E1B009D788DA5BD"
+    },
+    {
+      "id": "Avalonia.Fonts.Inter",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Fonts.Inter.12.2.2.2.nupkg",
+      "sha256": "193520AE223984A012DEB9310C0EACC20B1AA4EDD59090FDAE1AA113383FE1C2"
+    },
+    {
+      "id": "Avalonia.FreeDesktop",
+      "version": "12.2.2.2",
+      "file": "Avalonia.FreeDesktop.12.2.2.2.nupkg",
+      "sha256": "0D2D4FAECDA49F8ED2831C2F1D8BCDC49B02A28C99FF86614106AD646681ACFC"
+    },
+    {
+      "id": "Avalonia.FreeDesktop.AtSpi",
+      "version": "12.2.2.2",
+      "file": "Avalonia.FreeDesktop.AtSpi.12.2.2.2.nupkg",
+      "sha256": "E7B8EC04801F8BCC1CC3EFDDC335C332B233FD32C98317878D6DD72EFEF6A082"
+    },
+    {
+      "id": "Avalonia.HarfBuzz",
+      "version": "12.2.2.2",
+      "file": "Avalonia.HarfBuzz.12.2.2.2.nupkg",
+      "sha256": "63D49D844CDED3F51B39D6A8CD8E5A0E90A1A6356C832A652DC2F8A44672433F"
+    },
+    {
+      "id": "Avalonia.Headless",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Headless.12.2.2.2.nupkg",
+      "sha256": "1837232581A0CCEF4B629FACB2DA6F295A1F2A90075B92FEB6D709C05E460A14"
+    },
+    {
+      "id": "Avalonia.Headless.NUnit",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Headless.NUnit.12.2.2.2.nupkg",
+      "sha256": "EC12AE0308EC23EDC56550B68123B19825A19B2CE47C5C7D5DE914F7FF8E4F32"
+    },
+    {
+      "id": "Avalonia.Headless.Vnc",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Headless.Vnc.12.2.2.2.nupkg",
+      "sha256": "92BE3DF56F56936B0A53BD721009DAE5B1C79F640245C8B443E25E3EA2ABAD9F"
+    },
+    {
+      "id": "Avalonia.Headless.XUnit",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Headless.XUnit.12.2.2.2.nupkg",
+      "sha256": "AE4A5B6B89B7EC569F160BD2C392C0115C99FD38F3EF75D26513B23878A75C77"
+    },
+    {
+      "id": "Avalonia.LinuxFramebuffer",
+      "version": "12.2.2.2",
+      "file": "Avalonia.LinuxFramebuffer.12.2.2.2.nupkg",
+      "sha256": "8E362C78C0B483548B0944B7998D163509EE46C36D8444F0E9BD0952ADCB1371"
+    },
+    {
+      "id": "Avalonia.Markup.Xaml.Loader",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Markup.Xaml.Loader.12.2.2.2.nupkg",
+      "sha256": "3D213BE2EADEC2A1919DCA3A7BC215A1B31E6185C7AAC4FFD9FAF0DD97B7DF70"
+    },
+    {
+      "id": "Avalonia.Native",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Native.12.2.2.2.nupkg",
+      "sha256": "15B7F474B3C5C438575547F8CAABB0933139CA256F5BC9AEA7EA0448E164E80D"
+    },
+    {
+      "id": "Avalonia.Remote.Protocol",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Remote.Protocol.12.2.2.2.nupkg",
+      "sha256": "5A98458E1DC4A600496134AB3F4585DB187ACE08AC1DB35A732E55A2FB0CD457"
+    },
+    {
+      "id": "Avalonia.Skia",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Skia.12.2.2.2.nupkg",
+      "sha256": "460565E686E5E3851F3EF77B9B962CC3C3551A2216EFFEEA8980532B24CBFB87"
+    },
+    {
+      "id": "Avalonia.Themes.Fluent",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Themes.Fluent.12.2.2.2.nupkg",
+      "sha256": "A788D1DC4F087C9E4EC58333237C2136158CE3C8B2824C01041B1F8652E5ED3A"
+    },
+    {
+      "id": "Avalonia.Themes.Fluent2",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Themes.Fluent2.12.2.2.2.nupkg",
+      "sha256": "A49687DABAE02172CA9333EB05E756676BF00B0374068CF0E8A6A177FF79F0F6"
+    },
+    {
+      "id": "Avalonia.Themes.Simple",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Themes.Simple.12.2.2.2.nupkg",
+      "sha256": "0DE58F8B5F4260D1213322D717A44DC93E4CFCBD70F3BEE13FA33969D2F32EDE"
+    },
+    {
+      "id": "Avalonia.Wayland",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Wayland.12.2.2.2.nupkg",
+      "sha256": "24FED559397D4001554AD833FDDE41002792C91EDE8ECD78C18A78D0D974CEFB"
+    },
+    {
+      "id": "Avalonia.Win32",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Win32.12.2.2.2.nupkg",
+      "sha256": "C6550CF1ECA3DE98ABF8F3DBD670C8BF7EFDF972B8ACCABA71985ADCE81DAFA7"
+    },
+    {
+      "id": "Avalonia.Win32.Interoperability",
+      "version": "12.2.2.2",
+      "file": "Avalonia.Win32.Interoperability.12.2.2.2.nupkg",
+      "sha256": "4F920749148053D62A9705F7EC194DBCF402B7D51E0FE91B16297FB9CF6FA892"
+    },
+    {
+      "id": "Avalonia.X11",
+      "version": "12.2.2.2",
+      "file": "Avalonia.X11.12.2.2.2.nupkg",
+      "sha256": "0EBBFC67750C7803A73EEA6A5B6AC5DEE5524BD4FED72F9C0E7AFD32C8375990"
+    }
+  ]
+}
