@@ -22,6 +22,7 @@ try {
     $runtimePaths = @('src/Avalonia.Controls/TextBlock.cs', 'src/Avalonia.Controls/VirtualizingCarouselPanel.cs',
         'src/Avalonia.Base/Platform/Surfaces/IFramebufferPlatformSurface.cs',
         'src/Avalonia.X11/X11Window.cs', 'src/Avalonia.X11/X11Platform.cs', 'src/Avalonia.X11/XShm',
+        'src/Avalonia.X11/LibC.cs',
         'src/Skia/Avalonia.Skia/DrawingContextImpl.cs', 'src/Skia/Avalonia.Skia/FramebufferRenderTarget.cs',
         'src/Skia/Avalonia.Skia/SurfaceRenderTarget.cs', 'src/Skia/Avalonia.Skia/SoftwareRasterCache.cs',
         'src/Skia/Avalonia.Skia/GeometryImpl.cs', 'Directory.Packages.props',
